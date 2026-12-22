@@ -53,7 +53,7 @@ body {
   display: inline-block;
   white-space: nowrap;
   padding-right: 100%;
-  animation: ticker 45s linear infinite;
+  animation: ticker 90s linear infinite;
   font-size: 0.9rem;
 }
 .ticker-content:hover { animation-play-state: paused; }
