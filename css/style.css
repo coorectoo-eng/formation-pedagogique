@@ -959,3 +959,8 @@ blockquote.poetry {
   .timeline-item { grid-template-columns: 1fr; }
   .download-item { flex-wrap: wrap; }
 }
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
