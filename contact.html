@@ -41,11 +41,6 @@
   </section>
 
   <div class="page-wrap">
-    <div id="sent-banner" class="content-card" style="display:none;border-right:4px solid #c9a227;background:#f7fbf8;margin-bottom:20px;">
-      <h3 style="margin:0 0 6px;color:#1b4332;">شكراً لتواصلكم</h3>
-      <p style="margin:0;color:#333;">تم إرسال رسالتكم بنجاح إلى بريد المنصة، وسيتم الاطلاع عليها والرد عليها في أقرب وقت.</p>
-    </div>
-
     <div class="content-card">
       <h2>معلومات الاتصال</h2>
       <p><strong>المؤسسة:</strong> ثانوية الإخوة الزحاف — عين تموشنت</p>
@@ -59,7 +54,6 @@
         <input type="hidden" name="_subject" value="رسالة جديدة من منصة التكوين 2026-2027">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://coorectoo-eng.github.io/contact.html?sent=1">
 
         <div class="form-group">
           <label>الاسم الكامل</label>
@@ -171,18 +165,6 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('sent') === '1') {
-        const banner = document.getElementById('sent-banner');
-        if (banner) {
-          banner.style.display = 'block';
-          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-        }
-      }
-
       const form = document.getElementById('contact-form');
       const btn = document.getElementById('submit-btn');
       if (form && btn) {
