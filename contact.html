@@ -12,22 +12,24 @@
     <div class="ticker-track"><div class="ticker-content">
       <span>انطلاق الدورات التكوينية النظرية من 19 إلى 31 ديسمبر 2026</span>
       <span>امتحانات نهاية التكوين: 17 و 18 و 19 جويلية 2027</span>
-      <span>ثانوية الإخوة الزحاف — منصة التكوين</span>
+      <span>ثانوية الإخوة الزحاف — عين تموشنت</span>
     </div></div>
   </div>
+
   <header class="official-header">
     <div class="republic">الجمهورية الجزائرية الديمقراطية الشعبية</div>
     <div class="ministry">وزارة التربية الوطنية</div>
     <div class="direction">مديرية التربية لولاية عين تموشنت</div>
     <div class="school-badge">ثانوية الإخوة الزحاف — عين تموشنت</div>
   </header>
+
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo"><div class="logo-icon">📚</div><span>التكوين المتخصص 2026-2027</span></a>
       <div class="nav-links">
         <a href="index.html">الرئيسية</a>
         <a href="downloads.html">التحميلات</a>
-        <a href="newsletter.html">النشرة البريدية</a>
+        <a href="newsletter.html">النشرة</a>
         <a href="contact.html" class="active">اتصل بنا</a>
       </div>
     </div>
@@ -44,6 +46,11 @@
       <p style="margin:0;color:#333;">تم إرسال رسالتكم بنجاح إلى بريد المنصة، وسيتم الاطلاع عليها والرد عليها في أقرب وقت.</p>
     </div>
 
+    <div id="error-banner" class="content-card" style="display:none;border-right:4px solid #b91c1c;background:#fef2f2;margin-bottom:20px;">
+      <h3 style="margin:0 0 6px;color:#991b1b;">تعذّر الإرسال</h3>
+      <p style="margin:0;color:#333;">حدث خلل مؤقت أثناء الإرسال. يرجى المحاولة مرة أخرى بعد قليل.</p>
+    </div>
+
     <div class="content-card">
       <h2>معلومات الاتصال</h2>
       <p><strong>المؤسسة:</strong> ثانوية الإخوة الزحاف — عين تموشنت</p>
@@ -53,11 +60,10 @@
 
     <div class="content-card">
       <h2>أرسل رسالة</h2>
-      <form action="https://formsubmit.co/coorectoo@gmail.com" method="POST">
+      <form id="contact-form" action="https://formsubmit.co/ajax/coorectoo@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="رسالة جديدة من منصة التكوين 2026-2027">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://coorectoo-eng.github.io/contact.html?sent=1">
 
         <div class="form-group">
           <label>الاسم الكامل</label>
@@ -155,7 +161,7 @@
           <textarea name="الرسالة" rows="5" required placeholder="اكتب رسالتك هنا..."></textarea>
         </div>
 
-        <button type="submit" class="btn">إرسال</button>
+        <button id="submit-btn" type="submit" class="btn">إرسال</button>
       </form>
     </div>
   </div>
@@ -169,18 +175,46 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('sent') === '1') {
-        const banner = document.getElementById('sent-banner');
-        if (banner) {
-          banner.style.display = 'block';
-          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const form = document.getElementById('contact-form');
+      const sentBanner = document.getElementById('sent-banner');
+      const errorBanner = document.getElementById('error-banner');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        sentBanner.style.display = 'none';
+        errorBanner.style.display = 'none';
+
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الإرسال...';
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          const data = await response.json();
+          if (response.ok && (data.success === 'true' || data.success === true)) {
+            form.reset();
+            sentBanner.style.display = 'block';
+            sentBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            errorBanner.style.display = 'block';
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } catch (err) {
+          errorBanner.style.display = 'block';
+          errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
         }
-        if (window.history && window.history.replaceState) {
-          const cleanUrl = window.location.pathname + window.location.hash;
-          window.history.replaceState({}, document.title, cleanUrl);
-        }
-      }
+      });
     })();
   </script>
 </body>
