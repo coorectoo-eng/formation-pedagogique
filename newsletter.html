@@ -12,19 +12,24 @@
     <div class="ticker-track"><div class="ticker-content">
       <span>اشترك في النشرة البريدية لتصلك المواعيد والمستجدات</span>
       <span>انطلاق الدورات النظرية: 19–31 ديسمبر 2026</span>
+      <span>ثانوية الإخوة الزحاف — منصة التكوين</span>
     </div></div>
   </div>
+
   <header class="official-header">
     <div class="republic">الجمهورية الجزائرية الديمقراطية الشعبية</div>
     <div class="ministry">وزارة التربية الوطنية</div>
-    <div class="direction">مديرية التربية لولاية عين تموشنت — مصلحة التكوين والتفتيش</div>
+    <div class="direction">مديرية التربية لولاية عين تموشنت — منصة التكوين</div>
     <div class="school-badge">ثانوية الإخوة الزحاف — عين تموشنت</div>
   </header>
+
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo"><div class="logo-icon">📚</div><span>التكوين المتخصص 2026-2027</span></a>
       <div class="nav-links">
         <a href="index.html">الرئيسية</a>
+        <a href="index.html#modules">الوحدات</a>
+        <a href="team.html">الهيئة المشرفة</a>
         <a href="downloads.html">التحميلات</a>
         <a href="newsletter.html" class="active">النشرة البريدية</a>
         <a href="contact.html">اتصل بنا</a>
@@ -33,26 +38,33 @@
   </nav>
 
   <section class="page-hero">
-    <h1>النشرة البريدية</h1>
-    <p>تابع آخر الإعلانات والمواعيد الخاصة بالتكوين</p>
+    <h1>النشرة البريدية والإشعارات</h1>
+    <p>تابع آخر الإعلانات والمواعيد الخاصة بالتكوين (مبادرة مساعدة ومرافقة للزملاء)</p>
   </section>
 
   <div class="page-wrap">
     <div class="content-card">
       <h2>اشترك ليصلك الجديد</h2>
-      <p style="color:var(--muted);margin-bottom:18px;">أدخل بريدك الإلكتروني لتلقي تنبيهات حول الرزنامة، الامتحانات، والوثائق الجديدة. </p>
-      <form onsubmit="event.preventDefault(); alert('تم تسجيل اشتراككم بنجاح. شكراً لكم.');">
+      <p style="color:var(--text-muted);margin-bottom:18px;">
+        أدخل بريدك الإلكتروني لتلقي تنبيهات حول الرزنامة، الامتحانات، والملخصات الجديدة.
+      </p>
+      <!-- استبدل your-email@example.com ببريدك الحقيقي ثم فعّل الرابط الذي يصلك من FormSubmit -->
+      <form action="https://formsubmit.co/your-email@example.com" method="POST">
+        <input type="hidden" name="_subject" value="اشتراك جديد في النشرة — منصة التكوين 2026-2027">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+
         <div class="form-group">
           <label>الاسم</label>
-          <input type="text" placeholder="اسمك">
+          <input type="text" name="الاسم" placeholder="اسمك">
         </div>
         <div class="form-group">
           <label>البريد الإلكتروني</label>
-          <input type="email" required placeholder="name@example.com">
+          <input type="email" name="email" required placeholder="name@example.com">
         </div>
         <div class="form-group">
           <label>الطور</label>
-          <select>
+          <select name="الطور">
             <option>ابتدائي</option>
             <option>متوسط</option>
             <option>ثانوي</option>
@@ -61,12 +73,32 @@
         <button type="submit" class="btn">اشتراك في النشرة</button>
       </form>
     </div>
+
+    <!-- سجل الإشعارات والبلاغات (الاستعمال العملي على GitHub Pages) -->
+    <div class="content-card" style="margin-top:24px;">
+      <h2>سجل الإشعارات والبلاغات</h2>
+      <p style="color:var(--text-muted);margin-bottom:14px;">
+        يُحدَّث هذا القسم دورياً عند إضافة ملخص جديد أو تعديل موعد، ويمكن تعميم نصه عبر البريد (BCC) أو مجموعة الفوج.
+      </p>
+
+      <div class="announce-card">
+        <div class="announce-icon">📌</div>
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;">
+            <span class="badge info">إشعار</span>
+            <span style="font-size:0.85rem;color:#666;">ديسمبر 2026</span>
+          </div>
+          <h3 style="margin:0 0 6px;">تحديث صفحة التحميلات وإضافة ملخصات الوحدات</h3>
+          <p style="margin:0;color:#444;">تم ترتيب ملخصات المؤطرين في مقدمة صفحة التحميلات مع إبقاء الوثائق الرسمية والملفات المساعدة المعتمدة.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <footer class="footer">
     <div class="footer-bottom" style="border:none;margin:0;padding:20px;">
       ثانوية الإخوة الزحاف — عين تموشنت<br>
-      <span style="color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
+      <span style="color:#c9a227;font-weight:600;">تحت إشراف صايم سفيان — منصة التكوين</span>
     </div>
   </footer>
 </body>
