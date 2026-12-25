@@ -39,6 +39,11 @@
   </section>
 
   <div class="page-wrap">
+    <div id="sent-banner" class="content-card" style="display:none;border-right:4px solid #c9a227;background:#f7fbf8;margin-bottom:20px;">
+      <h3 style="margin:0 0 6px;color:#1b4332;">شكراً لتواصلكم</h3>
+      <p style="margin:0;color:#333;">تم إرسال رسالتكم بنجاح إلى بريد المنصة، وسيتم الاطلاع عليها والرد عليها في أقرب وقت.</p>
+    </div>
+
     <div class="content-card">
       <h2>معلومات الاتصال</h2>
       <p><strong>المؤسسة:</strong> ثانوية الإخوة الزحاف — عين تموشنت</p>
@@ -48,11 +53,11 @@
 
     <div class="content-card">
       <h2>أرسل رسالة</h2>
-      <!-- استبدل your-email@example.com ببريدك الحقيقي ثم فعّل الرابط الذي يصلك من FormSubmit -->
-      <form action="https://formsubmit.co/saiim.sofiiane@gmail.com" method="POST">
+      <form action="https://formsubmit.co/saim.sofiiane@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="رسالة جديدة من منصة التكوين 2026-2027">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://coorectoo-eng.github.io/contact.html?sent=1">
 
         <div class="form-group">
           <label>الاسم الكامل</label>
@@ -85,11 +90,16 @@
             <option value="" disabled selected>اختر مادة التدريس</option>
             <optgroup label="الطور الابتدائي">
               <option>اللغة العربية (ابتدائي)</option>
+              <option>الرياضيات (ابتدائي)</option>
+              <option>التربية العلمية والتكنولوجية</option>
+              <option>التربية الإسلامية (ابتدائي)</option>
+              <option>التاريخ والجغرافيا (ابتدائي)</option>
+              <option>التربية المدنية (ابتدائي)</option>
               <option>اللغة الفرنسية (ابتدائي)</option>
               <option>اللغة الإنجليزية (ابتدائي)</option>
-              <option>اللغة الأمازيغية</option>
               <option>التربية البدنية والرياضية (ابتدائي)</option>
-              </optgroup>
+              <option>التربية التشكيلية / الموسيقية</option>
+            </optgroup>
             <optgroup label="الطور المتوسط">
               <option>اللغة العربية وآدابها (متوسط)</option>
               <option>الرياضيات (متوسط)</option>
@@ -114,6 +124,7 @@
               <option>الفلسفة</option>
               <option>اللغة الفرنسية (ثانوي)</option>
               <option>اللغة الإنجليزية (ثانوي)</option>
+              <option>اللغة الأمازيغية</option>
               <option>اللغات الأجنبية (إسبانية / ألمانية / إيطالية)</option>
               <option>التسيير والاقتصاد</option>
               <option>الهندسة الكهربائية / الميكانيكية / المدنية / الطرائق</option>
@@ -155,5 +166,22 @@
       <span style="color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('sent') === '1') {
+        const banner = document.getElementById('sent-banner');
+        if (banner) {
+          banner.style.display = 'block';
+          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (window.history && window.history.replaceState) {
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
