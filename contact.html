@@ -41,11 +41,6 @@
   </section>
 
   <div class="page-wrap">
-    <div id="sent-banner" class="content-card" style="display:none;border-right:4px solid #c9a227;background:#f7fbf8;margin-bottom:20px;">
-      <h3 style="margin:0 0 6px;color:#1b4332;">شكراً لتواصلكم</h3>
-      <p style="margin:0;color:#333;">تم إرسال رسالتكم بنجاح، وسيتم الاطلاع عليها والرد عليها في أقرب وقت.</p>
-    </div>
-
     <div class="content-card">
       <h2>معلومات الاتصال</h2>
       <p><strong>المؤسسة:</strong> ثانوية الإخوة الزحاف — عين تموشنت</p>
@@ -77,63 +72,26 @@
         </div>
 
         <div class="form-group">
+          <label>الطور التعليمي</label>
+          <select id="cycle-select" name="الطور_التعليمي" required>
+            <option value="" disabled selected>اختر الطور التعليمي</option>
+            <option value="primary">الطور الابتدائي</option>
+            <option value="middle">الطور المتوسط</option>
+            <option value="secondary">الطور الثانوي</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label>رتبة الأستاذ</label>
-          <select name="رتبة_الأستاذ" required>
-            <option value="" disabled selected>اختر الرتبة</option>
-            <option>أستاذ التعليم الابتدائي قسم أول</option>
-            <option>أستاذ التعليم المتوسط قسم أول</option>
-            <option>أستاذ التعليم الثانوي قسم أول</option>
+          <select id="rank-select" name="رتبة_الأستاذ" required disabled>
+            <option value="" disabled selected>اختر الطور أولاً</option>
           </select>
         </div>
 
         <div class="form-group">
           <label>مادة التدريس</label>
-          <select name="مادة_التدريس" required>
-            <option value="" disabled selected>اختر مادة التدريس</option>
-            <optgroup label="الطور الابتدائي">
-              <option>اللغة العربية (ابتدائي)</option>
-              <option>الرياضيات (ابتدائي)</option>
-              <option>التربية العلمية والتكنولوجية</option>
-              <option>التربية الإسلامية (ابتدائي)</option>
-              <option>التاريخ والجغرافيا (ابتدائي)</option>
-              <option>التربية المدنية (ابتدائي)</option>
-              <option>اللغة الفرنسية (ابتدائي)</option>
-              <option>اللغة الإنجليزية (ابتدائي)</option>
-              <option>التربية البدنية والرياضية (ابتدائي)</option>
-              <option>التربية التشكيلية / الموسيقية</option>
-            </optgroup>
-            <optgroup label="الطور المتوسط">
-              <option>اللغة العربية وآدابها (متوسط)</option>
-              <option>الرياضيات (متوسط)</option>
-              <option>العلوم الفيزيائية والتكنولوجيا (متوسط)</option>
-              <option>علوم الطبيعة والحياة (متوسط)</option>
-              <option>التاريخ والجغرافيا (متوسط)</option>
-              <option>التربية الإسلامية (متوسط)</option>
-              <option>التربية المدنية (متوسط)</option>
-              <option>اللغة الفرنسية (متوسط)</option>
-              <option>اللغة الإنجليزية (متوسط)</option>
-              <option>التربية الفنية (متوسط)</option>
-              <option>التربية البدنية والرياضية (متوسط)</option>
-              <option>الإعلام الآلي (متوسط)</option>
-            </optgroup>
-            <optgroup label="الطور الثانوي">
-              <option>اللغة العربية وآدابها (ثانوي)</option>
-              <option>الرياضيات (ثانوي)</option>
-              <option>العلوم الفيزيائية (ثانوي)</option>
-              <option>علوم الطبيعة والحياة (ثانوي)</option>
-              <option>التاريخ والجغرافيا (ثانوي)</option>
-              <option>العلوم الإسلامية (ثانوي)</option>
-              <option>الفلسفة</option>
-              <option>اللغة الفرنسية (ثانوي)</option>
-              <option>اللغة الإنجليزية (ثانوي)</option>
-              <option>اللغة الأمازيغية</option>
-              <option>اللغات الأجنبية (إسبانية / ألمانية / إيطالية)</option>
-              <option>التسيير والاقتصاد</option>
-              <option>الهندسة الكهربائية / الميكانيكية / المدنية / الطرائق</option>
-              <option>الإعلام الآلي (ثانوي)</option>
-              <option>التربية البدنية والرياضية (ثانوي)</option>
-            </optgroup>
-            <option>أخرى / تخصص غير مدرج</option>
+          <select id="subject-select" name="مادة_التدريس" required disabled>
+            <option value="" disabled selected>اختر الطور أولاً</option>
           </select>
         </div>
 
@@ -169,33 +127,99 @@
     </div>
   </footer>
 
+  <div id="thank-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#fff;max-width:440px;width:100%;border-radius:12px;padding:26px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.25);border-top:5px solid #c9a227;text-align:center;">
+      <h3 style="margin:0 0 10px;color:#1b4332;font-size:1.3rem;">شكراً لتواصلكم</h3>
+      <p style="margin:0 0 20px;color:#334155;line-height:1.7;">
+        تم استلام رسالتكم بنجاح، وهي الآن في انتظار المراجعة والرد في أقرب وقت ممكن.
+      </p>
+      <button type="button" id="modal-return-btn" class="btn" style="width:100%;">العودة إلى الصفحة</button>
+    </div>
+  </div>
+
   <script>
     (function () {
-      const form = document.getElementById('contact-form');
-      const iframe = document.getElementById('hidden_iframe');
-      const banner = document.getElementById('sent-banner');
-      const btn = document.getElementById('submit-btn');
-      let submitted = false;
+      const dataByCycle = {
+        primary: {
+          ranks: [
+            'أستاذ التعليم الابتدائي قسم أول',
+            'أستاذ التعليم الابتدائي قسم ثانٍ',
+            'أستاذ مكون في المدرسة الابتدائية'
+          ],
+          subjects: [
+            'اللغة العربية (ابتدائي)',
+            'الرياضيات (ابتدائي)',
+            'التربية العلمية والتكنولوجية',
+            'التربية الإسلامية (ابتدائي)',
+            'التاريخ والجغرافيا (ابتدائي)',
+            'التربية المدنية (ابتدائي)',
+            'اللغة الفرنسية (ابتدائي)',
+            'اللغة الإنجليزية (ابتدائي)',
+            'التربية البدنية والرياضية (ابتدائي)',
+            'التربية التشكيلية / الموسيقية',
+            'أخرى / تخصص غير مدرج'
+          ]
+        },
+        middle: {
+          ranks: [
+            'أستاذ التعليم المتوسط قسم أول',
+            'أستاذ التعليم المتوسط قسم ثانٍ',
+            'أستاذ مكون في التعليم المتوسط'
+          ],
+          subjects: [
+            'اللغة العربية وآدابها (متوسط)',
+            'الرياضيات (متوسط)',
+            'العلوم الفيزيائية والتكنولوجيا (متوسط)',
+            'علوم الطبيعة والحياة (متوسط)',
+            'التاريخ والجغرافيا (متوسط)',
+            'التربية الإسلامية (متوسط)',
+            'التربية المدنية (متوسط)',
+            'اللغة الفرنسية (متوسط)',
+            'اللغة الإنجليزية (متوسط)',
+            'التربية الفنية (متوسط)',
+            'التربية البدنية والرياضية (متوسط)',
+            'الإعلام الآلي (متوسط)',
+            'أخرى / تخصص غير مدرج'
+          ]
+        },
+        secondary: {
+          ranks: [
+            'أستاذ التعليم الثانوي قسم أول',
+            'أستاذ التعليم الثانوي قسم ثانٍ',
+            'أستاذ مكون في التعليم الثانوي'
+          ],
+          subjects: [
+            'اللغة العربية وآدابها (ثانوي)',
+            'الرياضيات (ثانوي)',
+            'العلوم الفيزيائية (ثانوي)',
+            'علوم الطبيعة والحياة (ثانوي)',
+            'التاريخ والجغرافيا (ثانوي)',
+            'العلوم الإسلامية (ثانوي)',
+            'الفلسفة',
+            'اللغة الفرنسية (ثانوي)',
+            'اللغة الإنجليزية (ثانوي)',
+            'اللغة الأمازيغية',
+            'اللغات الأجنبية (إسبانية / ألمانية / إيطالية)',
+            'التسيير والاقتصاد',
+            'الهندسة الكهربائية / الميكانيكية / المدنية / الطرائق',
+            'الإعلام الآلي (ثانوي)',
+            'التربية البدنية والرياضية (ثانوي)',
+            'أخرى / تخصص غير مدرج'
+          ]
+        }
+      };
 
-      if (!form || !iframe || !banner || !btn) return;
+      const cycleSelect = document.getElementById('cycle-select');
+      const rankSelect = document.getElementById('rank-select');
+      const subjectSelect = document.getElementById('subject-select');
 
-      form.addEventListener('submit', function () {
-        submitted = true;
-        banner.style.display = 'none';
-        btn.disabled = true;
-        btn.textContent = 'جاري الإرسال...';
-      });
+      function populateSelect(selectEl, items, placeholder) {
+        selectEl.innerHTML = '';
+        const ph = document.createElement('option');
+        ph.value = '';
+        ph.disabled = true;
+        ph.selected = true;
+        ph.textContent = placeholder;
+        selectEl.appendChild(ph);
 
-      iframe.addEventListener('load', function () {
-        if (!submitted) return;
-        submitted = false;
-        form.reset();
-        banner.style.display = 'block';
-        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        btn.disabled = false;
-        btn.textContent = 'إرسال';
-      });
-    })();
-  </script>
-</body>
-</html>
+        items.forEach(
