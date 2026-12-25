@@ -5,6 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المؤطرون أصحاب المقاييس | التكوين المتخصص 2026-2027</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .team-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 18px;
+    }
+
+    .team-card h3,
+    .team-card .team-role,
+    .team-card .team-bio {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .team-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      border: 3px solid #c9a227;
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1b4332;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .team-card .btn {
+      margin-top: auto;
+    }
+  </style>
 </head>
 <body>
   <div class="news-ticker">
@@ -32,9 +84,10 @@
       </a>
       <div class="nav-links">
         <a href="index.html">الرئيسية</a>
+        <a href="calendar.html">الرزنامة</a>
         <a href="index.html#modules">الوحدات</a>
         <a href="index.html#thanks">الإشادات</a>
-        <a href="team.html">الطاقم التربوي</a>
+        <a href="team.html">الهيئة المشرفة</a>
         <a href="trainers.html" class="active">المؤطرون</a>
         <a href="downloads.html">التحميلات</a>
         <a href="contact.html">اتصل بنا</a>
@@ -58,55 +111,86 @@
         <p class="team-bio">من أهل العلم الصادقين الذين لا يبخلون بمعرفة ولا يضنون بتوجيه؛ يجمع بين عمق الرؤية التربوية وحسن الإصغاء، ويحرص بصدق على أن يبلغ كل متربص مرتبة التميز والنجاح بثقة واقتدار.</p>
         <a href="modules/01-sciences-education.html" class="btn">صفحة الوحدة ←</a>
       </div>
+
       <div class="team-card">
-        <div class="team-photo">02</div>
+        <div class="team-photo" data-fallback="02">
+          <img src="images/trainer-02.jpeg" alt="مؤطر تعليمية مادة التخصص وطرق التدريس">
+        </div>
         <h3>[اسم المؤطر / المؤطرة]</h3>
         <p class="team-role">مقياس: تعليمية مادة التخصص وطرق التدريس (70 سا • معامل 3)</p>
-<!-- مؤقتاً لحين استكمال الكلمة: <p class="team-bio">كلمة تقدير في حقه حول توظيف الرقمنة والأمن المعلوماتي في التعليم.</p> -->        <a href="modules/02-didactique.html" class="btn">صفحة الوحدة ←</a>
+        <p class="team-bio">تأطير متخصص يقرّب الممارسة الصفية من أحدث المقاربات الديداكتيكية، ويمنح المتربصين أدوات عملية لبناء الدرس وتوظيف الموارد الرقمية بفعالية.</p>
+        <a href="modules/02-didactique.html" class="btn">صفحة الوحدة ←</a>
       </div>
 
       <div class="team-card">
-        <div class="team-photo">03</div>
+        <div class="team-photo" data-fallback="03">
+          <img src="images/trainer-03.jpeg" alt="مؤطر التقويم البيداغوجي">
+        </div>
         <h3>[اسم المؤطر / المؤطرة]</h3>
         <p class="team-role">مقياس: التقويم البيداغوجي (35 سا • معامل 2)</p>
-<!-- مؤقتاً لحين استكمال الكلمة: <p class="team-bio">كلمة تقدير في حقه حول توظيف الرقمنة والأمن المعلوماتي في التعليم.</p> -->        <a href="modules/03-evaluation.html" class="btn">صفحة الوحدة ←</a>
+        <p class="team-bio">مرافقة دقيقة لترسيخ ثقافة التقويم العادل والموضوعي، وتحويل نتائج المتعلمين إلى مؤشرات تطوير ومعالجة بيداغوجية.</p>
+        <a href="modules/03-evaluation.html" class="btn">صفحة الوحدة ←</a>
       </div>
 
       <div class="team-card">
-        <div class="team-photo">04</div>
+        <div class="team-photo" data-fallback="04">
+          <img src="images/trainer-04.jpeg" alt="مؤطر المناهج التعليمية">
+        </div>
         <h3>[اسم المؤطر / المؤطرة]</h3>
         <p class="team-role">مقياس: المناهج التعليمية (30 سا • معامل 2)</p>
-<!-- مؤقتاً لحين استكمال الكلمة: <p class="team-bio">كلمة تقدير في حقه حول توظيف الرقمنة والأمن المعلوماتي في التعليم.</p> -->        <a href="modules/04-systeme-educatif.html" class="btn">صفحة الوحدة ←</a>
+        <p class="team-bio">قراءة واضحة لبنية المناهج وأهدافها، تساعد المتربص على الربط المنسجم بين الكفاءات المستهدفة والمحتويات والأنشطة التعليمية.</p>
+        <a href="modules/04-systeme-educatif.html" class="btn">صفحة الوحدة ←</a>
       </div>
 
       <div class="team-card">
-        <div class="team-photo">05</div>
+        <div class="team-photo" data-fallback="05">
+          <img src="images/trainer-05.jpeg" alt="مؤطر التشريع المدرسي">
+        </div>
         <h3>[اسم المؤطر / المؤطرة]</h3>
         <p class="team-role">مقياس: التشريع المدرسي (20 سا • معامل 1)</p>
-<!-- مؤقتاً لحين استكمال الكلمة: <p class="team-bio">كلمة تقدير في حقه حول توظيف الرقمنة والأمن المعلوماتي في التعليم.</p> -->        <a href="modules/05-legislation.html" class="btn">صفحة الوحدة ←</a>
+        <p class="team-bio">إحاطة قانونية وتنظيمية بالواجبات والحقوق والمسؤوليات المهنية، لضمان انسجام الأداء التربوي مع النصوص الرسمية للمؤسسة.</p>
+        <a href="modules/05-legislation.html" class="btn">صفحة الوحدة ←</a>
       </div>
 
       <div class="team-card">
-        <div class="team-photo">06</div>
+        <div class="team-photo" data-fallback="06">
+          <img src="images/trainer-06.jpeg" alt="مؤطر الإعلام الآلي">
+        </div>
         <h3>[اسم المؤطر / المؤطرة]</h3>
         <p class="team-role">مقياس: الإعلام الآلي (30 سا • معامل 1)</p>
-<!-- مؤقتاً لحين استكمال الكلمة: <p class="team-bio">كلمة تقدير في حقه حول توظيف الرقمنة والأمن المعلوماتي في التعليم.</p> -->        <a href="modules/06-tic.html" class="btn">صفحة الوحدة ←</a>
+        <p class="team-bio">تمكين المتربصين من توظيف الرقمنة والأمن المعلوماتي في التحضير والتسيير والتوثيق، بما يواكب متطلبات المدرسة الحديثة.</p>
+        <a href="modules/06-tic.html" class="btn">صفحة الوحدة ←</a>
       </div>
 
       <div class="team-card">
-        <div class="team-photo">07</div>
+        <div class="team-photo" data-fallback="07">
+          <img src="images/trainer-07.jpeg" alt="مؤطر الشفافية والوقاية من الفساد">
+        </div>
         <h3>[اسم المؤطر / المؤطرة]</h3>
         <p class="team-role">مقياس: الشفافية والوقاية من الفساد (10 سا • معامل 1)</p>
-<!-- مؤقتاً لحين استكمال الكلمة: <p class="team-bio">كلمة تقدير في حقه حول توظيف الرقمنة والأمن المعلوماتي في التعليم.</p> -->        <a href="modules/07-ethique.html" class="btn">صفحة الوحدة ←</a>
+        <p class="team-bio">ترسيخ قيم النزاهة والانضباط والمسؤولية المهنية، وتعزيز السلوك الأخلاقي في الممارسة الإدارية والتربوية اليومية.</p>
+        <a href="modules/07-ethique.html" class="btn">صفحة الوحدة ←</a>
       </div>
     </div>
   </div>
 
   <footer class="footer">
-    <div class="footer-bottom" style="border:none;margin:0;padding:20px;">
+    <div class="footer-bottom" style="border:none;margin:0;padding:20px;text-align:center;">
       منصة التكوين المتخصص 2026-2027 — ثانوية الإخوة الزحاف بعين تموشنت<br>
       <span style="color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.team-photo[data-fallback] img').forEach(function (img) {
+        img.addEventListener('error', function () {
+          var box = img.closest('.team-photo');
+          if (!box) return;
+          box.textContent = box.getAttribute('data-fallback') || '';
+        }, { once: true });
+      });
+    })();
+  </script>
 </body>
 </html>
