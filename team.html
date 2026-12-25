@@ -5,6 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الهيئة المشرفة والإدارية | التكوين المتخصص 2026-2027</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .section-title,
+    .section-title h2,
+    .section-title p {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .team-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 20px;
+    }
+
+    .team-card h3,
+    .team-card .team-role,
+    .team-card .team-bio,
+    .team-card blockquote.poetry {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .team-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      border: 3px solid #c9a227;
+      background: #f8fafc;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <div class="news-ticker">
@@ -32,8 +87,8 @@
       </a>
       <div class="nav-links">
         <a href="index.html">الرئيسية</a>
+        <a href="calendar.html">الرزنامة</a>
         <a href="index.html#modules">الوحدات</a>
-        <a href="index.html#schedule">الرزنامة</a>
         <a href="index.html#thanks">الإشادات</a>
         <a href="team.html" class="active">الهيئة المشرفة</a>
         <a href="trainers.html">المؤطرون</a>
@@ -83,21 +138,22 @@
     <div class="section-title" style="margin:40px 0 28px;">
       <h2>إدارة المؤسسة</h2>
     </div>
-<div class="team-grid">
-        <div class="team-card">
-          <div class="team-photo gold">
-            <img src="images/zitouni.jpeg" alt="السيد زيتوني كمال">
-          </div>
-          <h3>السيد زيتوني كمال</h3>
-          <p class="team-role">المدير الإداري — مدير ثانوية الإخوة الزحاف</p>
-          <p class="team-bio">
-            يسهر على توفير الظروف المادية واللوجستية اللازمة لسير الدورة داخل المؤسسة، من قاعات وتجهيزات وتنسيق إداري. دعمه المتواصل يسهّل عمل المؤطرين والمتكونين على حد سواء.
-          </p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo gold">
+          <img src="images/zitouni.jpeg" alt="السيد زيتوني كمال">
         </div>
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="team-photo gold">
-            <img src="images/bouhjar.jpeg" alt="السيد بورمانة بوحجر">
+        <h3>السيد زيتوني كمال</h3>
+        <p class="team-role">المدير الإداري — مدير ثانوية الإخوة الزحاف</p>
+        <p class="team-bio">
+          يسهر على توفير الظروف المادية واللوجستية اللازمة لسير الدورة داخل المؤسسة، من قاعات وتجهيزات وتنسيق إداري. دعمه المتواصل يسهّل عمل المؤطرين والمتكونين على حد سواء.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo gold">
+          <img src="images/bouhjar.jpeg" alt="السيد بوحجر بورمانة">
         </div>
         <h3>السيد بوحجر بورمانة</h3>
         <p class="team-role">المدير البيداغوجي</p>
@@ -136,7 +192,6 @@
 
       <div class="team-card">
         <div class="team-photo">3</div>
-        <!-- عند توفر الصورة: <div class="team-photo"><img src="images/saad-naima.jpg" alt="السيدة ساعد نعيمة"></div> -->
         <h3>السيدة ساعد نعيمة</h3>
         <p class="team-role">إطارة بمديرية التربية</p>
         <p class="team-bio">
@@ -146,7 +201,6 @@
 
       <div class="team-card">
         <div class="team-photo">4</div>
-        <!-- عند توفر الصورة: <div class="team-photo"><img src="images/ben-dahnoun-badra.jpg" alt="السيدة بن دهنون بدرة"></div> -->
         <h3>السيدة بن دهنون بدرة</h3>
         <p class="team-role">إطارة بمديرية التربية</p>
         <p class="team-bio">
@@ -158,7 +212,7 @@
   </div>
 
   <footer class="footer">
-    <div class="footer-bottom" style="border:none;margin:0;padding:20px;">
+    <div class="footer-bottom" style="border:none;margin:0;padding:20px;text-align:center;">
       منصة التكوين المتخصص 2026-2027 — ثانوية الإخوة الزحاف بعين تموشنت<br>
       <span style="color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
     </div>
