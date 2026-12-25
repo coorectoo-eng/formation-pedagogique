@@ -9,6 +9,8 @@
     .section-title,
     .section-title h2,
     .section-title p {
+      display: block;
+      width: 100%;
       text-align: center;
       margin-left: auto;
       margin-right: auto;
@@ -21,13 +23,32 @@
       align-items: stretch;
     }
 
+    .team-grid-four {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(210px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .team-grid-four {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .team-grid-four {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .team-card {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 24px 20px;
+      padding: 24px 18px;
     }
 
     .team-card h3,
@@ -134,9 +155,9 @@
       </div>
     </div>
 
-    <!-- إدارة المؤسسة -->
+    <!-- المشرفون على تسيير المركز -->
     <div class="section-title" style="margin:40px 0 28px;">
-      <h2>إدارة المؤسسة</h2>
+      <h2>المشرفون على تسيير المركز</h2>
     </div>
 
     <div class="team-grid">
@@ -168,7 +189,7 @@
       <h2>إشراف من مديرية التربية</h2>
     </div>
 
-    <div class="team-grid">
+    <div class="team-grid-four">
       <div class="team-card">
         <div class="team-photo">1</div>
         <h3>السيدة لعروسي فضيلة</h3>
