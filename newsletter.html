@@ -8,7 +8,7 @@
   <style>
     .timeline-box {
       position: relative;
-      padding: 28px 18px 22px;
+      padding: 26px 18px 22px;
       margin: 18px 0 10px;
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 1px solid #e2e8f0;
@@ -35,10 +35,10 @@
 
     .timeline-track-wrap {
       position: relative;
-      height: 56px;
+      height: 54px;
       display: flex;
       align-items: center;
-      margin: 10px 16px 26px;
+      margin: 8px 18px 26px;
     }
 
     .timeline-line-base {
@@ -92,8 +92,8 @@
 
     .milestones-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
     }
 
     .milestone-btn {
@@ -102,10 +102,16 @@
       border: 1.5px solid #cbd5e1;
       border-right: 5px solid #94a3b8;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       font-family: inherit;
+    }
+
+    .milestone-btn.saturday-node {
+      border-style: dashed;
+      border-right-style: solid;
+      background: #f8fafc;
     }
 
     .milestone-btn:hover {
@@ -125,17 +131,17 @@
       box-shadow: 0 8px 22px rgba(201, 162, 39, 0.16);
     }
 
-    .milestone-date {
+    .milestone-tag {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: #64748b;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-weight: 600;
     }
 
     .milestone-title {
       display: block;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #0f172a;
       font-weight: 700;
     }
@@ -181,12 +187,12 @@
 
   <section class="page-hero">
     <h1>النشرة والرزنامة الزمنية</h1>
-    <p>متابعة موقع المتربص عبر الخط الزمني للتكوين دون الحاجة للتسجيل</p>
+    <p>متابعة موقع المتربص عبر الدورات والسبت والمذكرات والامتحانات دون تسجيل</p>
   </section>
 
   <div class="page-wrap">
     <div class="content-card">
-      <h2>مسار التكوين المتخصص (الانطلاق إلى النهاية)</h2>
+      <h2>مسار التكوين المتخصص (من دورة 1 إلى الامتحانات)</h2>
 
       <div class="timeline-box">
         <div class="timeline-header-meta">
@@ -213,9 +219,9 @@
     <div class="content-card">
       <h2>إعلانات وتنبيهات عامة</h2>
       <ul style="padding-right:22px;line-height:2;">
-        <li>انطلاق الدورات التكوينية النظرية من 19 إلى 31 ديسمبر 2026.</li>
+        <li>انطلاق الدورات التكوينية النظرية (دورة 1): من 19 إلى 31 ديسمبر 2026.</li>
+        <li>تُبرمج حصص السبت بين الدورات وفق رزنامة المرافقة والتأطير.</li>
         <li>امتحانات نهاية التكوين: 17 و 18 و 19 جويلية 2027.</li>
-        <li>تُحدّث الملخصات والوثائق الرسمية تباعاً في صفحة التحميلات.</li>
       </ul>
     </div>
   </div>
@@ -231,40 +237,74 @@
     (function () {
       const stages = [
         {
-          id: 'start',
-          date: '19 ديسمبر 2026',
-          title: 'انطلاق التكوين النظري',
+          id: 'cycle-1',
+          tag: 'المحطة 1',
+          title: 'دورة 1',
           pos: 0,
-          start: new Date(2026, 11, 19),
-          end: new Date(2026, 11, 20),
-          desc: 'بداية الدورات التكوينية النظرية واستقبال المتربصين وفق الأفواج المحددة.'
-        },
-        {
-          id: 'theory-1',
-          date: '19 – 31 ديسمبر 2026',
-          title: 'الدورة النظرية الأولى',
-          pos: 33,
+          isSaturday: false,
           start: new Date(2026, 11, 19),
           end: new Date(2026, 11, 31),
-          desc: 'متابعة الوحدات النظرية والأنشطة المبرمجة ضمن الفترة الأولى للتكوين.'
+          desc: 'انطلاق التكوين النظري (19 – 31 ديسمبر 2026) ومتابعة الوحدات الأولى.'
         },
         {
-          id: 'mid-prep',
-          date: 'جانفي – جوان 2027',
-          title: 'التطبيق والمذكرات',
-          pos: 66,
+          id: 'sat-1-2',
+          tag: 'فاصل بين الدورات',
+          title: 'السبت (دورة 1 ← 2)',
+          pos: 20,
+          isSaturday: true,
           start: new Date(2027, 0, 1),
+          end: new Date(2027, 0, 31),
+          desc: 'محطة السبت الفاصلة بين الدورة 1 والدورة 2 للمتابعة والتأطير.'
+        },
+        {
+          id: 'cycle-2',
+          tag: 'المحطة 3',
+          title: 'دورة 2',
+          pos: 40,
+          isSaturday: false,
+          start: new Date(2027, 1, 1),
+          end: new Date(2027, 2, 31),
+          desc: 'مواصلة التكوين ضمن الدورة 2 وتعميق التطبيقات الميدانية.'
+        },
+        {
+          id: 'sat-2-3',
+          tag: 'فاصل بين الدورات',
+          title: 'السبت (دورة 2 ← 3)',
+          pos: 60,
+          isSaturday: true,
+          start: new Date(2027, 3, 1),
+          end: new Date(2027, 3, 30),
+          desc: 'محطة السبت الفاصلة بين الدورة 2 والدورة 3 لتقييم الإنجاز.'
+        },
+        {
+          id: 'cycle-3',
+          tag: 'المحطة 5',
+          title: 'دورة 3',
+          pos: 75,
+          isSaturday: false,
+          start: new Date(2027, 4, 1),
+          end: new Date(2027, 5, 20),
+          desc: 'الدورة 3 واستكمال آخر الوحدات التكوينية.'
+        },
+        {
+          id: 'memoirs',
+          tag: 'المحطة 6',
+          title: 'تقديم المذكرات',
+          pos: 88,
+          isSaturday: false,
+          start: new Date(2027, 5, 21),
           end: new Date(2027, 6, 16),
-          desc: 'استكمال التطبيقات الميدانية، تحضير المذكرات، ومراجعة الوحدات عبر صفحة التحميلات.'
+          desc: 'إيداع وتقديم مذكرات نهاية التكوين وفق الآجال المحددة.'
         },
         {
           id: 'exams',
-          date: '17 – 19 جويلية 2027',
-          title: 'امتحانات نهاية التكوين',
+          tag: 'المحطة 7',
+          title: 'الامتحانات',
           pos: 100,
+          isSaturday: false,
           start: new Date(2027, 6, 17),
           end: new Date(2027, 6, 19),
-          desc: 'المحطة الختامية واجتياز امتحانات نهاية التكوين المتخصص.'
+          desc: 'امتحانات نهاية التكوين المتخصص (17 و 18 و 19 جويلية 2027).'
         }
       ];
 
@@ -280,14 +320,14 @@
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
       let currentIndex = 0;
-      if (today < stages[0].start) {
-        currentIndex = 0;
-      } else if (today >= stages[1].start && today <= stages[1].end) {
-        currentIndex = 1;
-      } else if (today > stages[1].end && today < stages[3].start) {
-        currentIndex = 2;
-      } else {
-        currentIndex = 3;
+      for (let i = 0; i < stages.length; i++) {
+        if (today >= stages[i].start && today <= stages[i].end) {
+          currentIndex = i;
+          break;
+        }
+        if (today > stages[i].end) {
+          currentIndex = Math.min(i + 1, stages.length - 1);
+        }
       }
 
       function selectStage(index, isAuto) {
@@ -300,7 +340,7 @@
           badge.textContent = 'المرحلة الحالية: ' + stage.title;
         }
 
-        detailTitle.textContent = stage.title + ' (' + stage.date + ')';
+        detailTitle.textContent = stage.title + ' — ' + stage.tag;
         detailDesc.textContent = stage.desc;
 
         const buttons = grid.querySelectorAll('.milestone-btn');
@@ -314,9 +354,9 @@
       stages.forEach(function (stage, index) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'milestone-btn';
+        btn.className = 'milestone-btn' + (stage.isSaturday ? ' saturday-node' : '');
         btn.innerHTML =
-          '<span class="milestone-date">' + stage.date + '</span>' +
+          '<span class="milestone-tag">' + stage.tag + '</span>' +
           '<span class="milestone-title">' + stage.title + '</span>';
         btn.addEventListener('click', function () {
           selectStage(index, false);
