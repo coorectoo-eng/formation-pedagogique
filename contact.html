@@ -41,6 +41,11 @@
   </section>
 
   <div class="page-wrap">
+    <div id="sent-banner" class="content-card" style="display:none;border-right:4px solid #c9a227;background:#f7fbf8;margin-bottom:20px;">
+      <h3 style="margin:0 0 6px;color:#1b4332;">شكراً لتواصلكم</h3>
+      <p style="margin:0;color:#333;">تم إرسال رسالتكم بنجاح، وسيتم الاطلاع عليها والرد عليها في أقرب وقت.</p>
+    </div>
+
     <div class="content-card">
       <h2>معلومات الاتصال</h2>
       <p><strong>المؤسسة:</strong> ثانوية الإخوة الزحاف — عين تموشنت</p>
@@ -50,7 +55,8 @@
 
     <div class="content-card">
       <h2>أرسل رسالة</h2>
-      <form id="contact-form" action="https://formsubmit.co/coorectoo@gmail.com" method="POST">
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+      <form id="contact-form" action="https://formsubmit.co/coorectoo@gmail.com" method="POST" target="hidden_iframe">
         <input type="hidden" name="_subject" value="رسالة جديدة من منصة التكوين 2026-2027">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
@@ -166,13 +172,29 @@
   <script>
     (function () {
       const form = document.getElementById('contact-form');
+      const iframe = document.getElementById('hidden_iframe');
+      const banner = document.getElementById('sent-banner');
       const btn = document.getElementById('submit-btn');
-      if (form && btn) {
-        form.addEventListener('submit', function () {
-          btn.disabled = true;
-          btn.textContent = 'جاري الإرسال...';
-        });
-      }
+      let submitted = false;
+
+      if (!form || !iframe || !banner || !btn) return;
+
+      form.addEventListener('submit', function () {
+        submitted = true;
+        banner.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = 'جاري الإرسال...';
+      });
+
+      iframe.addEventListener('load', function () {
+        if (!submitted) return;
+        submitted = false;
+        form.reset();
+        banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        btn.disabled = false;
+        btn.textContent = 'إرسال';
+      });
     })();
   </script>
 </body>
