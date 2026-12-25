@@ -6,11 +6,52 @@
   <title>المؤطرون أصحاب المقاييس | التكوين المتخصص 2026-2027</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    .team-grid {
+    .module-section {
+      margin-bottom: 46px;
+    }
+
+    .module-heading {
+      text-align: center;
+      margin: 0 auto 24px;
+      padding: 14px 20px;
+      max-width: 780px;
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border: 1.5px solid #cbd5e1;
+      border-top: 4px solid #c9a227;
+      border-radius: 12px;
+    }
+
+    .module-heading h2 {
+      margin: 0 0 6px;
+      color: #1b4332;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    .module-heading p {
+      margin: 0 0 10px;
+      color: #475569;
+      font-size: 0.94rem;
+      text-align: center;
+    }
+
+    .team-grid-three {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 20px;
       align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .team-grid-three {
+        grid-template-columns: repeat(2, minmax(230px, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .team-grid-three {
+        grid-template-columns: 1fr;
+      }
     }
 
     .team-card {
@@ -51,10 +92,6 @@
       object-fit: cover;
       object-position: center top;
       display: block;
-    }
-
-    .team-card .btn {
-      margin-top: auto;
     }
   </style>
 </head>
@@ -97,81 +134,256 @@
 
   <section class="page-hero">
     <h1>المؤطرون أصحاب المقاييس</h1>
-    <p>تقدير وعرفان للأساتذة والمفتشين المؤطرين للوحدات التكوينية النظرية (255 ساعة)</p>
+    <p>تقدير وعرفان للأساتذة والمفتشين المؤطرين للوحدات التكوينية النظرية السبع (255 ساعة)</p>
   </section>
 
   <div class="page-wrap">
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="team-photo gold">
-          <img src="images/ramoul.jpeg" alt="السيد رامول حسين">
-        </div>
-        <h3>السيد رامول حسين</h3>
-        <p class="team-role">مقياس: علوم التربية وعلم النفس (60 سا • معامل 3)</p>
-        <p class="team-bio">من أهل العلم الصادقين الذين لا يبخلون بمعرفة ولا يضنون بتوجيه؛ يجمع بين عمق الرؤية التربوية وحسن الإصغاء، ويحرص بصدق على أن يبلغ كل متربص مرتبة التميز والنجاح بثقة واقتدار.</p>
+
+    <!-- المادة 1 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 1: علوم التربية وعلم النفس</h2>
+        <p>الحجم الساعي: 60 ساعة • المعامل: 3</p>
         <a href="modules/01-sciences-education.html" class="btn">صفحة الوحدة ←</a>
       </div>
-
-      <div class="team-card">
-        <div class="team-photo" data-fallback="02">
-          <img src="images/trainer-02.jpeg" alt="مؤطر تعليمية مادة التخصص وطرق التدريس">
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo gold">
+            <img src="images/ramoul.jpeg" alt="السيد رامول حسين">
+          </div>
+          <h3>السيد رامول حسين</h3>
+          <p class="team-role">مؤطر مقياس علوم التربية وعلم النفس</p>
+          <p class="team-bio">من أهل العلم الصادقين الذين لا يبخلون بمعرفة ولا يضنون بتوجيه؛ يجمع بين عمق الرؤية التربوية وحسن الإصغاء، ويحرص بصدق على أن يبلغ كل متربص مرتبة التميز والنجاح بثقة واقتدار.</p>
         </div>
-        <h3>[اسم المؤطر / المؤطرة]</h3>
-        <p class="team-role">مقياس: تعليمية مادة التخصص وطرق التدريس (70 سا • معامل 3)</p>
-        <p class="team-bio">تأطير متخصص يقرّب الممارسة الصفية من أحدث المقاربات الديداكتيكية، ويمنح المتربصين أدوات عملية لبناء الدرس وتوظيف الموارد الرقمية بفعالية.</p>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="1-2">
+            <img src="images/m1-t2.jpeg" alt="المؤطر الثاني لعلوم التربية وعلم النفس">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس علوم التربية وعلم النفس</p>
+          <p class="team-bio">كلمة تقدير حول جهوده في مرافقة المتربصين وبناء الكفاءات التربوية والنفسية داخل الصف.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="1-3">
+            <img src="images/m1-t3.jpeg" alt="المؤطر الثالث لعلوم التربية وعلم النفس">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس علوم التربية وعلم النفس</p>
+          <p class="team-bio">كلمة تقدير حول إسهامه في إثراء النقاش التربوي ونقل الخبرة الميدانية للمتكونين.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المادة 2 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 2: تعليمية مادة التخصص وطرق التدريس</h2>
+        <p>الحجم الساعي: 70 ساعة • المعامل: 3</p>
         <a href="modules/02-didactique.html" class="btn">صفحة الوحدة ←</a>
       </div>
-
-      <div class="team-card">
-        <div class="team-photo" data-fallback="03">
-          <img src="images/trainer-03.jpeg" alt="مؤطر التقويم البيداغوجي">
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo" data-fallback="2-1">
+            <img src="images/m2-t1.jpeg" alt="المؤطر الأول لتعليمية مادة التخصص">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 1]</h3>
+          <p class="team-role">مؤطر مقياس تعليمية مادة التخصص</p>
+          <p class="team-bio">تأطير متخصص يقرّب الممارسة الصفية من أحدث المقاربات الديداكتيكية وبناء الوضعيات التعلمية.</p>
         </div>
-        <h3>[اسم المؤطر / المؤطرة]</h3>
-        <p class="team-role">مقياس: التقويم البيداغوجي (35 سا • معامل 2)</p>
-        <p class="team-bio">مرافقة دقيقة لترسيخ ثقافة التقويم العادل والموضوعي، وتحويل نتائج المتعلمين إلى مؤشرات تطوير ومعالجة بيداغوجية.</p>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="2-2">
+            <img src="images/m2-t2.jpeg" alt="المؤطر الثاني لتعليمية مادة التخصص">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس تعليمية مادة التخصص</p>
+          <p class="team-bio">مرافقة عملية لإعداد المذكرات وتنويع طرائق التدريس وتوظيف الوسائل الحديثة بفعالية.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="2-3">
+            <img src="images/m2-t3.jpeg" alt="المؤطر الثالث لتعليمية مادة التخصص">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس تعليمية مادة التخصص</p>
+          <p class="team-bio">دعم مستمر لتطوير الأداء المهني للمتربصين وتحسين تخطيط وتسيير الحصة التعليمية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المادة 3 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 3: التقويم البيداغوجي</h2>
+        <p>الحجم الساعي: 35 ساعة • المعامل: 2</p>
         <a href="modules/03-evaluation.html" class="btn">صفحة الوحدة ←</a>
       </div>
-
-      <div class="team-card">
-        <div class="team-photo" data-fallback="04">
-          <img src="images/trainer-04.jpeg" alt="مؤطر المناهج التعليمية">
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo" data-fallback="3-1">
+            <img src="images/m3-t1.jpeg" alt="المؤطر الأول للتقويم البيداغوجي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 1]</h3>
+          <p class="team-role">مؤطر مقياس التقويم البيداغوجي</p>
+          <p class="team-bio">مرافقة دقيقة لترسيخ ثقافة التقويم العادل والموضوعي وبناء شبكات التصحيح والمعايير.</p>
         </div>
-        <h3>[اسم المؤطر / المؤطرة]</h3>
-        <p class="team-role">مقياس: المناهج التعليمية (30 سا • معامل 2)</p>
-        <p class="team-bio">قراءة واضحة لبنية المناهج وأهدافها، تساعد المتربص على الربط المنسجم بين الكفاءات المستهدفة والمحتويات والأنشطة التعليمية.</p>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="3-2">
+            <img src="images/m3-t2.jpeg" alt="المؤطر الثاني للتقويم البيداغوجي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس التقويم البيداغوجي</p>
+          <p class="team-bio">تحويل نتائج المتعلمين إلى مؤشرات تطوير ومعالجة بيداغوجية هادفة داخل القسم.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="3-3">
+            <img src="images/m3-t3.jpeg" alt="المؤطر الثالث للتقويم البيداغوجي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس التقويم البيداغوجي</p>
+          <p class="team-bio">توجيه منهجي لإعداد أدوات التقويم التشخيصي والتكويني والتحصيلي بدقة ومهنية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المادة 4 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 4: المناهج التعليمية</h2>
+        <p>الحجم الساعي: 30 ساعة • المعامل: 2</p>
         <a href="modules/04-systeme-educatif.html" class="btn">صفحة الوحدة ←</a>
       </div>
-
-      <div class="team-card">
-        <div class="team-photo" data-fallback="05">
-          <img src="images/trainer-05.jpeg" alt="مؤطر التشريع المدرسي">
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo" data-fallback="4-1">
+            <img src="images/m4-t1.jpeg" alt="المؤطر الأول للمناهج التعليمية">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 1]</h3>
+          <p class="team-role">مؤطر مقياس المناهج التعليمية</p>
+          <p class="team-bio">قراءة واضحة لبنية المناهج وأهدافها، تساعد المتربص على فهم التدرجات والوثائق المرافقة.</p>
         </div>
-        <h3>[اسم المؤطر / المؤطرة]</h3>
-        <p class="team-role">مقياس: التشريع المدرسي (20 سا • معامل 1)</p>
-        <p class="team-bio">إحاطة قانونية وتنظيمية بالواجبات والحقوق والمسؤوليات المهنية، لضمان انسجام الأداء التربوي مع النصوص الرسمية للمؤسسة.</p>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="4-2">
+            <img src="images/m4-t2.jpeg" alt="المؤطر الثاني للمناهج التعليمية">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس المناهج التعليمية</p>
+          <p class="team-bio">ربط منسجم بين الكفاءات المستهدفة والمحتويات والأنشطة التعليمية في مختلف الأطوار.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="4-3">
+            <img src="images/m4-t3.jpeg" alt="المؤطر الثالث للمناهج التعليمية">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس المناهج التعليمية</p>
+          <p class="team-bio">إرشاد عملي لقراءة المنهاج وتكييفه مع خصوصيات المتعلمين والمحيط المدرسي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المادة 5 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 5: التشريع المدرسي</h2>
+        <p>الحجم الساعي: 20 ساعة • المعامل: 1</p>
         <a href="modules/05-legislation.html" class="btn">صفحة الوحدة ←</a>
       </div>
-
-      <div class="team-card">
-        <div class="team-photo" data-fallback="06">
-          <img src="images/trainer-06.jpeg" alt="مؤطر الإعلام الآلي">
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo" data-fallback="5-1">
+            <img src="images/m5-t1.jpeg" alt="المؤطر الأول للتشريع المدرسي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 1]</h3>
+          <p class="team-role">مؤطر مقياس التشريع المدرسي</p>
+          <p class="team-bio">إحاطة قانونية وتنظيمية بالواجبات والحقوق والمسؤوليات المهنية داخل المؤسسة التربوية.</p>
         </div>
-        <h3>[اسم المؤطر / المؤطرة]</h3>
-        <p class="team-role">مقياس: الإعلام الآلي (30 سا • معامل 1)</p>
-        <p class="team-bio">تمكين المتربصين من توظيف الرقمنة والأمن المعلوماتي في التحضير والتسيير والتوثيق، بما يواكب متطلبات المدرسة الحديثة.</p>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="5-2">
+            <img src="images/m5-t2.jpeg" alt="المؤطر الثاني للتشريع المدرسي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس التشريع المدرسي</p>
+          <p class="team-bio">توضيح النصوص الرسمية والمناشير التنظيمية لضمان انسجام الأداء الإداري والتربوي.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="5-3">
+            <img src="images/m5-t3.jpeg" alt="المؤطر الثالث للتشريع المدرسي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس التشريع المدرسي</p>
+          <p class="team-bio">ترسيخ الوعي القانوني وأسس التعامل السليم مع المواقف المهنية والإدارية اليومية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المادة 6 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 6: الإعلام الآلي</h2>
+        <p>الحجم الساعي: 30 ساعة • المعامل: 1</p>
         <a href="modules/06-tic.html" class="btn">صفحة الوحدة ←</a>
       </div>
-
-      <div class="team-card">
-        <div class="team-photo" data-fallback="07">
-          <img src="images/trainer-07.jpeg" alt="مؤطر الشفافية والوقاية من الفساد">
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo" data-fallback="6-1">
+            <img src="images/m6-t1.jpeg" alt="المؤطر الأول للإعلام الآلي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 1]</h3>
+          <p class="team-role">مؤطر مقياس الإعلام الآلي</p>
+          <p class="team-bio">تمكين المتربصين من توظيف الرقمنة والأدوات المكتبية في التحضير والتسيير والتوثيق.</p>
         </div>
-        <h3>[اسم المؤطر / المؤطرة]</h3>
-        <p class="team-role">مقياس: الشفافية والوقاية من الفساد (10 سا • معامل 1)</p>
-        <p class="team-bio">ترسيخ قيم النزاهة والانضباط والمسؤولية المهنية، وتعزيز السلوك الأخلاقي في الممارسة الإدارية والتربوية اليومية.</p>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="6-2">
+            <img src="images/m6-t2.jpeg" alt="المؤطر الثاني للإعلام الآلي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس الإعلام الآلي</p>
+          <p class="team-bio">تعزيز مهارات الأمن المعلوماتي والاستخدام الآمن والفعّال للمنصات الرقمية التعليمية.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="6-3">
+            <img src="images/m6-t3.jpeg" alt="المؤطر الثالث للإعلام الآلي">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس الإعلام الآلي</p>
+          <p class="team-bio">مواكبة متطلبات المدرسة الحديثة عبر إدماج التكنولوجيا في الممارسة الصفية اليومية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المادة 7 -->
+    <section class="module-section">
+      <div class="module-heading">
+        <h2>مؤطرو مادة 7: الشفافية والوقاية من الفساد</h2>
+        <p>الحجم الساعي: 10 ساعات • المعامل: 1</p>
         <a href="modules/07-ethique.html" class="btn">صفحة الوحدة ←</a>
       </div>
-    </div>
+      <div class="team-grid-three">
+        <div class="team-card">
+          <div class="team-photo" data-fallback="7-1">
+            <img src="images/m7-t1.jpeg" alt="المؤطر الأول للشفافية والوقاية من الفساد">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 1]</h3>
+          <p class="team-role">مؤطر مقياس الشفافية والوقاية من الفساد</p>
+          <p class="team-bio">ترسيخ قيم النزاهة والانضباط والمسؤولية المهنية في الممارسة الإدارية والتربوية.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="7-2">
+            <img src="images/m7-t2.jpeg" alt="المؤطر الثاني للشفافية والوقاية من الفساد">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 2]</h3>
+          <p class="team-role">مؤطر مقياس الشفافية والوقاية من الفساد</p>
+          <p class="team-bio">تعزيز السلوك الأخلاقي ومبادئ الشفافية وتكافؤ الفرص داخل الوسط المدرسي.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-photo" data-fallback="7-3">
+            <img src="images/m7-t3.jpeg" alt="المؤطر الثالث للشفافية والوقاية من الفساد">
+          </div>
+          <h3>[اسم المؤطر / المؤطرة 3]</h3>
+          <p class="team-role">مؤطر مقياس الشفافية والوقاية من الفساد</p>
+          <p class="team-bio">توعية شاملة بآليات الوقاية وحماية المرفق العام التربوي من الممارسات السلبية.</p>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <footer class="footer">
