@@ -3,50 +3,188 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة التكوين المتخصص | ثانوية الإخوة الزحاف - عين تموشنت</title>
-  <meta name="description" content="منصة التكوين المتخصص للالتحاق برتب موظفي التعليم بعنوان السنة التكوينية 2026-2027 - ثانوية الإخوة الزحاف بعين تموشنت">
+  <title>الرئيسية | التكوين المتخصص 2026-2027</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .timeline-spotlight {
+      max-width: 1120px;
+      margin: 22px auto 14px;
+      padding: 0 16px;
+    }
+
+    .timeline-box {
+      position: relative;
+      padding: 26px 20px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-top: 5px solid #c9a227;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .timeline-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 0.94rem;
+    }
+
+    .current-stage-badge {
+      background: #1b4332;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .timeline-track-wrap {
+      position: relative;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      margin: 8px 18px 26px;
+    }
+
+    .timeline-line-base {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: visible;
+    }
+
+    .timeline-line-progress {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1b4332, #c9a227);
+      border-radius: 999px;
+      transition: width 0.7s ease;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      top: 50%;
+      right: 0%;
+      transform: translate(50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #c9a227;
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.28), 0 6px 16px rgba(15, 23, 42, 0.22);
+      transition: right 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .timeline-marker::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 2px solid rgba(201, 162, 39, 0.45);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .milestone-btn {
+      text-align: right;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+
+    .milestone-btn.saturday-node {
+      border-style: dashed;
+      border-right-style: solid;
+      background: #f8fafc;
+    }
+
+    .milestone-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .milestone-btn.done {
+      border-right-color: #1b4332;
+      background: #f7fbf8;
+    }
+
+    .milestone-btn.active {
+      border-color: #c9a227;
+      border-right: 5px solid #c9a227;
+      background: #fffdf5;
+      box-shadow: 0 8px 22px rgba(201, 162, 39, 0.16);
+    }
+
+    .milestone-tag {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .milestone-title {
+      display: block;
+      font-size: 0.96rem;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .stage-detail-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid #1b4332;
+    }
+  </style>
 </head>
 <body>
-
-  <!-- شريط الأخبار المتحرك -->
   <div class="news-ticker">
     <div class="ticker-label">أخبار عاجلة</div>
-    <div class="ticker-track">
-      <div class="ticker-content">
-        <span>المراسلة رقم 541 المؤرخة في 10 ديسمبر 2026 — تنظيم التكوين المتخصص للسنة التكوينية 2026-2027</span>
-        <span>انطلاق التكوين النظري خلال عطلة الشتاء من 19 إلى 31 ديسمبر 2026</span>
-        <span>مواصلة الحصص أيام السبت فقط من 2 جانفي إلى 6 مارس 2027</span>
-        <span>عطلة الربيع: من 20 مارس إلى 1 أفريل 2027</span>
-        <span>المرحلة الختامية المكثفة يومياً من 3 إلى 15 جويلية 2027</span>
-        <span>امتحانات نهاية التكوين ومناقشة المذكرات: 17 و 18 و 19 جويلية 2027</span>
-        <span>الحجم الساعي الإجمالي: 400 ساعة (255 نظرية + 145 تربص تطبيقي)</span>
-        <span>ثانوية الإخوة الزحاف بعين تموشنت — مصلحة التكوين والتفتيش</span>
-      </div>
-    </div>
+    <div class="ticker-track"><div class="ticker-content">
+      <span>انطلاق الدورات التكوينية النظرية: 19–31 ديسمبر 2026</span>
+      <span>امتحانات نهاية التكوين: 17 و 18 و 19 جويلية 2027</span>
+      <span>ثانوية الإخوة الزحاف — عين تموشنت</span>
+    </div></div>
   </div>
 
   <header class="official-header">
     <div class="republic">الجمهورية الجزائرية الديمقراطية الشعبية</div>
     <div class="ministry">وزارة التربية الوطنية</div>
     <div class="direction">مديرية التربية لولاية عين تموشنت</div>
-    <div class="direction">مصلحة التكوين والتفتيش</div>
     <div class="school-badge">ثانوية الإخوة الزحاف — عين تموشنت</div>
   </header>
 
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo">
-        <div class="logo-icon">📚</div>
-        <span>التكوين المتخصص 2026-2027</span>
-      </a>
+      <a href="index.html" class="logo"><div class="logo-icon">📚</div><span>التكوين المتخصص 2026-2027</span></a>
       <div class="nav-links">
         <a href="index.html" class="active">الرئيسية</a>
-        <a href="#modules">الوحدات</a>
-        <a href="#schedule">الرزنامة</a>
-        <a href="#thanks">كلمة تقدير</a>
-        <a href="team.html">الهيئة المشرفة</a>
-        <a href="trainers.html">المؤطرون</a>
         <a href="downloads.html">التحميلات</a>
         <a href="newsletter.html">النشرة</a>
         <a href="contact.html">اتصل بنا</a>
@@ -54,308 +192,190 @@
     </div>
   </nav>
 
-  <section class="hero">
-    <h1>التكوين المتخصص<br>للالتحاق برتب موظفي التعليم</h1>
-    <p class="subtitle">
-      السنة التكوينية 2026-2027 — للأساتذة الناجحين في مسابقة التوظيف لسنة 2025
-    </p>
-    <div class="decision-info">
-      <span><strong>المرجع:</strong> المراسلة رقم 541 المؤرخة في 10/12/2026</span>
-      <span><strong>المدة:</strong> 9 أشهر (إقامي متواصل)</span>
-      <span><strong>الحجم الساعي:</strong> 400 ساعة</span>
-    </div>
-    <div style="margin-top:18px;">
-      <a href="مراسلة_541_تكوين_2026-2027.pdf" class="btn hero-btn" download>
-        📄 تحميل المراسلة رقم 541 (PDF)
-      </a>
+  <section class="timeline-spotlight">
+    <div class="timeline-box">
+      <div class="timeline-header-meta">
+        <h2 style="margin:0;color:#0f172a;font-size:1.15rem;">مسار التكوين المتخصص (من دورة 1 إلى الامتحانات)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <span id="current-stage-badge" class="current-stage-badge">المرحلة الحالية: جاري التحديد...</span>
+          <span id="progress-percent" style="color:#475569;font-weight:700;">نسبة التقدم: 0%</span>
+        </div>
+      </div>
+
+      <div class="timeline-track-wrap" aria-label="الخط الزمني للتكوين">
+        <div class="timeline-line-base">
+          <div id="timeline-progress" class="timeline-line-progress"></div>
+          <div id="timeline-marker" class="timeline-marker" title="موقعك الحالي في الرزنامة"></div>
+        </div>
+      </div>
+
+      <div id="milestones-grid" class="milestones-grid"></div>
+
+      <div id="stage-detail" class="stage-detail-card">
+        <strong id="detail-title" style="color:#1b4332;display:block;margin-bottom:4px;"></strong>
+        <p id="detail-desc" style="margin:0;color:#334155;line-height:1.7;"></p>
+      </div>
     </div>
   </section>
 
-  <!-- ترحيب -->
-  <section class="section" id="welcome" style="padding-top: 20px; padding-bottom: 10px;">
-    <div class="content-card" style="max-width: 920px; margin: 0 auto; background: linear-gradient(135deg, #e8f1fb 0%, #ffffff 55%);">
-      <h2 style="border: none; padding: 0; margin-bottom: 12px;">مرحباً بكم في منصة التكوين المتخصص</h2>
-      <p style="margin-bottom: 12px; color: #333;">
-        هذه المنصة مخصّصة لمرافقة المترشحين الناجحين في مسابقة التوظيف لسنة 2025 خلال دورة التكوين المتخصص للالتحاق برتب أساتذة التعليم (قسم أول) بعنوان السنة التكوينية 2026-2027.
-      </p>
-      <p style="margin: 0; color: #333;">
-        <strong>المرجع التنظيمي:</strong> المراسلة رقم 541 المؤرخة في 10 ديسمبر 2026 الصادرة عن المديرية العامة للموارد البشرية والتكوين — وزارة التربية الوطنية، تنفيذاً للمرسوم التنفيذي رقم 25-54 المؤرخ في 21 جانفي 2025 والقرار الوزاري المشترك المؤرخ في 18 جانفي 2026.
-      </p>
-    </div>
+  <section class="page-hero">
+    <h1>منصة التكوين المتخصص 2026-2027</h1>
+    <p>فضاء بيداغوجي وتقني لمرافقة المتربصين — ثانوية الإخوة الزحاف (عين تموشنت)</p>
   </section>
 
-  <!-- الرتب المعنية -->
-  <section class="section" id="specialized" style="padding-top: 20px;">
-    <div class="section-title">
-      <h2>الرتب والفئات المعنية</h2>
-      <p>المترشحون الناجحون في مسابقة التوظيف المنظمة بعنوان سنة 2025</p>
-    </div>
-    <div class="content-card" style="max-width: 900px; margin: 0 auto;">
-      <ul style="padding-right: 22px; line-height: 2.2;">
-        <li><strong>أستاذ التعليم الابتدائي قسم أول:</strong> حاملو شهادة الليسانس</li>
-        <li><strong>أستاذ التعليم المتوسط قسم أول:</strong> حاملو شهادة الليسانس</li>
-        <li><strong>أستاذ التعليم الثانوي قسم أول:</strong> حاملو شهادة الماستر</li>
-      </ul>
-      <p style="margin-top:16px;color:var(--text-muted);font-size:0.95rem;">
-        ينظَّم التكوين بشكل <strong>متواصل وإقامي</strong> لمدة تسعة (9) أشهر، ويتوزع على مرحلة نظرية (7 أشهر — 255 ساعة) ومرحلة تربص تطبيقي (شهران — 145 ساعة).
-      </p>
-    </div>
-  </section>
-
-  <!-- الرزنامة -->
-  <section class="section" id="schedule" style="padding-top: 10px;">
-    <div class="section-title">
-      <h2>الرزنامة الوطنية للتكوين النظري والتقييم</h2>
-      <p>وفق المرفق الرسمي للمراسلة رقم 541</p>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">19 → 31 ديسمبر 2026</div>
-        <div class="timeline-body">
-          <strong>عطلة الشتاء</strong>
-          <p>انطلاق الدورات التكوينية النظرية (كل الأيام — 6 أيام أسبوعياً)</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2 جانفي → 6 مارس 2027</div>
-        <div class="timeline-body">
-          <strong>مواصلة الحصص</strong>
-          <p>أيام السبت فقط</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">20 مارس → 1 أفريل 2027</div>
-        <div class="timeline-body">
-          <strong>عطلة الربيع</strong>
-          <p>استئناف التكوين النظري (كل الأيام)</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">10 أفريل → 22 ماي 2027</div>
-        <div class="timeline-body">
-          <strong>متابعة الحصص</strong>
-          <p>أيام السبت فقط</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">3 → 15 جويلية 2027</div>
-        <div class="timeline-body">
-          <strong>المرحلة الختامية المكثفة</strong>
-          <p>يومياً من السبت 3 إلى الخميس 15 جويلية 2027</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">17 و 18 و 19 جويلية 2027</div>
-        <div class="timeline-body">
-          <strong>التقييم النهائي</strong>
-          <p>امتحان نهاية التكوين ومناقشة مذكرة نهاية التكوين</p>
-        </div>
-      </div>
-    </div>
-    <div class="content-card" style="max-width:900px;margin:24px auto 0;font-size:0.95rem;color:var(--text-muted);">
-      <strong>ملاحظات تنظيمية:</strong>
-      <ul style="padding-right:20px;margin-top:8px;">
-        <li>عدد ساعات التكوين في اليوم: 5 ساعات (من الساعة 8 صباحاً إلى غاية الساعة 13 زوالاً).</li>
-        <li>خلال العطل المدرسية: 6 أيام تكوينية في الأسبوع بنفس التوقيت.</li>
+  <div class="page-wrap">
+    <div class="content-card">
+      <h2>الرزنامة والمحاور الأساسية</h2>
+      <ul style="padding-right:22px;line-height:2;">
+        <li>انطلاق الدورات التكوينية النظرية (دورة 1): من 19 إلى 31 ديسمبر 2026.</li>
+        <li>تُبرمج حصص السبت بين الدورات وفق رزنامة المرافقة والتأطير.</li>
+        <li>تقديم المذكرات ثم اجتياز امتحانات نهاية التكوين: 17 و 18 و 19 جويلية 2027.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- الوحدات التكوينية -->
-  <section class="section" id="modules" style="padding-top: 10px;">
-    <div class="section-title">
-      <h2>الوحدات التكوينية النظرية</h2>
-      <p>الحجم الساعي الإجمالي للمرحلة النظرية: 255 ساعة (معامل إجمالي 13)</p>
-    </div>
-    <div class="modules-grid">
-      <a href="modules/01-sciences-education.html" class="module-card">
-        <div class="card-header"><span class="card-number">1</span><h3 class="card-title">علوم التربية وعلم النفس</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>60</strong> ساعة</span>
-            <span class="meta-item">📊 معامل <strong>3</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-      <a href="modules/02-didactique.html" class="module-card">
-        <div class="card-header"><span class="card-number">2</span><h3 class="card-title">تعليمية مادة التخصص وطرق التدريس</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>70</strong> ساعة</span>
-            <span class="meta-item">📊 معامل <strong>3</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-      <a href="modules/03-evaluation.html" class="module-card">
-        <div class="card-header"><span class="card-number">3</span><h3 class="card-title">التقويم البيداغوجي</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>35</strong> ساعة</span>
-            <span class="meta-item">📊 معامل <strong>2</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-      <a href="modules/04-systeme-educatif.html" class="module-card">
-        <div class="card-header"><span class="card-number">4</span><h3 class="card-title">المناهج التعليمية</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>30</strong> ساعة</span>
-            <span class="meta-item">📊 معامل <strong>2</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-      <a href="modules/05-legislation.html" class="module-card">
-        <div class="card-header"><span class="card-number">5</span><h3 class="card-title">التشريع المدرسي</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>20</strong> ساعة</span>
-            <span class="meta-item">📊 معامل <strong>1</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-      <a href="modules/06-tic.html" class="module-card">
-        <div class="card-header"><span class="card-number">6</span><h3 class="card-title">الإعلام الآلي</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>30</strong> ساعة</span>
-            <span class="meta-item">📊 معامل <strong>1</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-      <a href="modules/07-ethique.html" class="module-card">
-        <div class="card-header"><span class="card-number">7</span><h3 class="card-title">الشفافية والوقاية من الفساد</h3></div>
-        <div class="card-body">
-          <div class="module-meta">
-            <span class="meta-item">⏱ <strong>10</strong> ساعات</span>
-            <span class="meta-item">📊 معامل <strong>1</strong></span>
-          </div>
-          <div class="card-cta">الدخول إلى البرنامج ←</div>
-        </div>
-      </a>
-    </div>
-    <div class="content-card" style="max-width:900px;margin:28px auto 0;text-align:center;">
-      <p style="margin:0;font-size:1.05rem;"><strong>التربص التطبيقي:</strong> شهران (2) — 145 ساعة على مستوى المؤسسات العمومية للتربية والتعليم، مع إعداد تقرير نهاية التربص.</p>
-    </div>
-  </section>
-
-  <!-- كلمة تقدير وإشادات -->
-  <section class="section" id="thanks" style="padding-top: 10px;">
-    <div class="section-title">
-      <h2>كلمة شكر وتقدير</h2>
-      <p>عرفانٌ مؤسسي وتربوي لكل من أسهم في إنجاح هذه الدورة التكوينية</p>
-    </div>
-
-    <div class="content-card" style="max-width:920px;margin:0 auto 30px;text-align:center;background:linear-gradient(135deg,#f8f5e8 0%,#fff 60%);">
-      <h3 style="color:var(--primary-dark);margin-bottom:12px;">كلمة شكر وتقدير</h3>
-      <p style="margin:0 0 16px;color:#333;line-height:1.9;">
-        تتقدم منصة التكوين المتخصص بأسمى عبارات الشكر والامتنان إلى كل من أسهم في إنجاح هذا المسار التكويني؛ من قيادة تربوية وإدارة مؤسسة، وإطارات ومصالح مؤطرة، وأساتذة ومؤطرين أصحاب المقاييس الذين بذلوا جهداً علمياً وتربوياً صادقاً في مرافقة المتربصين ونقل الخبرات بروح المسؤولية والانضباط. فبالتكامل بين الإشراف والتأطير تُبنى الممارسة المهنية وتُرتقى جودة المدرسة الجزائرية.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-        <a href="team.html" class="btn secondary">الهيئة المشرفة ←</a>
-        <a href="trainers.html" class="btn">المؤطرون ←</a>
-      </div>
-    </div>
-
-    <div class="thanks-leaders">
-      <div class="leader-card">
-        <div class="thanks-avatar large">
-          <img src="images/khelladi.jpeg" alt="السيد خلادي عبد الغني">
-        </div>
-        <h3>السيد خلادي عبد الغني</h3>
-        <p class="thanks-role">مدير التربية لولاية عين تموشنت</p>
-        <p class="thanks-text">
-          شكر خاص وتقدير عالٍ لسيادة مدير التربية على الدعم المتواصل والتوجيه السديد الذي يُسهّل تنظيم الدورات التكوينية ويرفع من جودة التأطير التربوي بالولاية.
-        </p>
-      </div>
-
-      <div class="leader-card">
-        <div class="thanks-avatar large">
-          <img src="images/azzouz.jpeg" alt="السيد عزوز محمود عبد الرحيم">
-        </div>
-        <h3>السيد عزوز محمود عبد الرحيم</h3>
-        <p class="thanks-role">مدير المعهد الوطني لتكوين موظفي قطاع التربية الوطنية "الشيخ البشير الإبراهيمي" عين تموشنت</p>
-        <p class="thanks-text">
-          كلمة حق في حق هذا الرجل: قيادةٌ رشيدة ومتابعةٌ ميدانية ساهمت في ضمان حسن تنظيم الدورة التكوينية والإشراف البيداغوجي عليها. له منا كل الاحترام والتقدير.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- الإعلانات -->
-  <section class="section" id="announcements" style="padding-top: 10px;">
-    <div class="section-title">
-      <h2>الإعلانات والبلاغات</h2>
-      <p>بلاغات ومواعيد ومستجدات التكوين — يُرجى الاطلاع عليها بانتظام</p>
-    </div>
-    <div class="announcements-list">
-      <div class="announce-card urgent">
-        <div class="announce-icon">📢</div>
-        <div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;">
-            <span class="badge urgent">عاجل</span>
-            <span style="font-size:0.85rem;color:#666;">10 ديسمبر 2026</span>
-          </div>
-          <h3 style="margin:0 0 6px;">صدور المراسلة رقم 541 لتنظيم التكوين المتخصص 2026-2027</h3>
-          <p style="margin:0;color:#444;">صدرت المراسلة الرسمية التي تحدد نمط التكوين ومدته وبرامجه والرزنامة الوطنية. يمكن تحميلها من صفحة التحميلات أو عبر الرابط المباشر أعلاه.</p>
-        </div>
-      </div>
-      <div class="announce-card">
-        <div class="announce-icon">📅</div>
-        <div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;">
-            <span class="badge info">معلومة</span>
-            <span style="font-size:0.85rem;color:#666;">ديسمبر 2026</span>
-          </div>
-          <h3 style="margin:0 0 6px;">انطلاق التكوين النظري خلال عطلة الشتاء</h3>
-          <p style="margin:0;color:#444;">يبدأ التكوين النظري من يوم السبت 19 ديسمبر 2026 إلى يوم الخميس 31 ديسمبر 2026 (كل الأيام، 5 ساعات يومياً من 8 إلى 13).</p>
-        </div>
-      </div>
-      <div class="announce-card">
-        <div class="announce-icon">📝</div>
-        <div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;">
-            <span class="badge remind">تذكير</span>
-            <span style="font-size:0.85rem;color:#666;">جويلية 2027</span>
-          </div>
-          <h3 style="margin:0 0 6px;">امتحانات نهاية التكوين ومناقشة المذكرات</h3>
-          <p style="margin:0;color:#444;">أيام 17 و 18 و 19 جويلية 2027. يُلزم المتكونون بإعداد مذكرة نهاية التكوين وتقرير نهاية التربص التطبيقي.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <footer class="footer">
-    <div class="footer-content">
-      <div>
-        <h3>الجمهورية الجزائرية الديمقراطية الشعبية</h3>
-        <p>وزارة التربية الوطنية<br>مديرية التربية لولاية عين تموشنت<br>مصلحة التكوين والتفتيش</p>
-      </div>
-      <div>
-        <h3>مؤسسة التكوين</h3>
-        <p>ثانوية الإخوة الزحاف<br>عين تموشنت</p>
-      </div>
-      <div>
-        <h3>روابط سريعة</h3>
-        <p>
-          <a href="downloads.html">التحميلات</a><br>
-          <a href="team.html">الهيئة المشرفة</a><br>
-          <a href="trainers.html">المؤطرون</a><br>
-          <a href="newsletter.html">النشرة البريدية</a><br>
-          <a href="contact.html">اتصل بنا</a>
-        </p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      منصة التكوين المتخصص 2026-2027 — ثانوية الإخوة الزحاف بعين تموشنت<br>
-      <span style="display:inline-block;margin-top:8px;color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
+    <div class="footer-bottom" style="border:none;margin:0;padding:20px;">
+      ثانوية الإخوة الزحاف — عين تموشنت<br>
+      <span style="color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const stages = [
+        {
+          id: 'cycle-1',
+          tag: 'المحطة 1',
+          title: 'دورة 1',
+          pos: 0,
+          isSaturday: false,
+          start: new Date(2026, 11, 19),
+          end: new Date(2026, 11, 31),
+          desc: 'انطلاق التكوين النظري (19 – 31 ديسمبر 2026) ومتابعة الوحدات الأولى.'
+        },
+        {
+          id: 'sat-1-2',
+          tag: 'فاصل بين الدورات',
+          title: 'السبت (دورة 1 ← 2)',
+          pos: 20,
+          isSaturday: true,
+          start: new Date(2027, 0, 1),
+          end: new Date(2027, 0, 31),
+          desc: 'محطة السبت الفاصلة بين الدورة 1 والدورة 2 للمتابعة والتأطير.'
+        },
+        {
+          id: 'cycle-2',
+          tag: 'المحطة 3',
+          title: 'دورة 2',
+          pos: 40,
+          isSaturday: false,
+          start: new Date(2027, 1, 1),
+          end: new Date(2027, 2, 31),
+          desc: 'مواصلة التكوين ضمن الدورة 2 وتعميق التطبيقات الميدانية.'
+        },
+        {
+          id: 'sat-2-3',
+          tag: 'فاصل بين الدورات',
+          title: 'السبت (دورة 2 ← 3)',
+          pos: 60,
+          isSaturday: true,
+          start: new Date(2027, 3, 1),
+          end: new Date(2027, 3, 30),
+          desc: 'محطة السبت الفاصلة بين الدورة 2 والدورة 3 لتقييم الإنجاز.'
+        },
+        {
+          id: 'cycle-3',
+          tag: 'المحطة 5',
+          title: 'دورة 3',
+          pos: 75,
+          isSaturday: false,
+          start: new Date(2027, 4, 1),
+          end: new Date(2027, 5, 20),
+          desc: 'الدورة 3 واستكمال آخر الوحدات التكوينية.'
+        },
+        {
+          id: 'memoirs',
+          tag: 'المحطة 6',
+          title: 'تقديم المذكرات',
+          pos: 88,
+          isSaturday: false,
+          start: new Date(2027, 5, 21),
+          end: new Date(2027, 6, 16),
+          desc: 'إيداع وتقديم مذكرات نهاية التكوين وفق الآجال المحددة.'
+        },
+        {
+          id: 'exams',
+          tag: 'المحطة 7',
+          title: 'الامتحانات',
+          pos: 100,
+          isSaturday: false,
+          start: new Date(2027, 6, 17),
+          end: new Date(2027, 6, 19),
+          desc: 'امتحانات نهاية التكوين المتخصص (17 و 18 و 19 جويلية 2027).'
+        }
+      ];
+
+      const grid = document.getElementById('milestones-grid');
+      const marker = document.getElementById('timeline-marker');
+      const progress = document.getElementById('timeline-progress');
+      const badge = document.getElementById('current-stage-badge');
+      const percentEl = document.getElementById('progress-percent');
+      const detailTitle = document.getElementById('detail-title');
+      const detailDesc = document.getElementById('detail-desc');
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      let currentIndex = 0;
+      for (let i = 0; i < stages.length; i++) {
+        if (today >= stages[i].start && today <= stages[i].end) {
+          currentIndex = i;
+          break;
+        }
+        if (today > stages[i].end) {
+          currentIndex = Math.min(i + 1, stages.length - 1);
+        }
+      }
+
+      function selectStage(index, isAuto) {
+        const stage = stages[index];
+        marker.style.right = stage.pos + '%';
+        progress.style.width = stage.pos + '%';
+        percentEl.textContent = 'نسبة التقدم: ' + stage.pos + '%';
+
+        if (isAuto) {
+          badge.textContent = 'المرحلة الحالية: ' + stage.title;
+        }
+
+        detailTitle.textContent = stage.title + ' — ' + stage.tag;
+        detailDesc.textContent = stage.desc;
+
+        const buttons = grid.querySelectorAll('.milestone-btn');
+        buttons.forEach(function (btn, idx) {
+          btn.classList.remove('active', 'done');
+          if (idx < currentIndex) btn.classList.add('done');
+          if (idx === index) btn.classList.add('active');
+        });
+      }
+
+      stages.forEach(function (stage, index) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'milestone-btn' + (stage.isSaturday ? ' saturday-node' : '');
+        btn.innerHTML =
+          '<span class="milestone-tag">' + stage.tag + '</span>' +
+          '<span class="milestone-title">' + stage.title + '</span>';
+        btn.addEventListener('click', function () {
+          selectStage(index, false);
+        });
+        grid.appendChild(btn);
+      });
+
+      requestAnimationFrame(function () {
+        selectStage(currentIndex, true);
+      });
+    })();
+  </script>
 </body>
 </html>
