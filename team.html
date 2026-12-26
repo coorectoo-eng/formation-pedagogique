@@ -71,6 +71,8 @@
       margin: 0 auto 14px;
       border: 3px solid #c9a227;
       background: #f8fafc;
+      font-weight: 700;
+      color: #1b4332;
     }
 
     .team-photo img {
@@ -155,6 +157,35 @@
       </div>
     </div>
 
+    <!-- إشراف من المعهد -->
+    <div class="section-title" style="margin:40px 0 28px;">
+      <h2>إشراف من المعهد</h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card featured">
+        <div class="team-photo gold" data-fallback="I1">
+          <img src="images/berached.jpeg" alt="السيد براشد عبد الخالق">
+        </div>
+        <h3>السيد براشد عبد الخالق</h3>
+        <p class="team-role">نائب مدير المعهد</p>
+        <p class="team-bio">
+          قامة تربوية وإدارية بحق؛ يجمع بين الشجاعة في القرار، والهيبة في الحضور، والحرص الدائم على المتابعة الميدانية الدقيقة، مما يجعله سنداً حقيقياً لإنجاح التكوين وصون جودته.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo gold" data-fallback="I2">
+          <img src="images/merabet-fatiha.jpeg" alt="السيدة مرابط فتيحة">
+        </div>
+        <h3>السيدة مرابط فتيحة</h3>
+        <p class="team-role">نائبة مدير المعهد</p>
+        <p class="team-bio">
+          تسهم بفعالية في المتابعة التنظيمية والإدارية للمسار التكويني، وتعرف بدقتها وحرصها على انسيابية الإجراءات ومرافقة الإطارات والمتربصين.
+        </p>
+      </div>
+    </div>
+
     <!-- المشرفون على تسيير المركز -->
     <div class="section-title" style="margin:40px 0 28px;">
       <h2>المشرفون على تسيير المركز</h2>
@@ -191,7 +222,9 @@
 
     <div class="team-grid-four">
       <div class="team-card">
-        <div class="team-photo">1</div>
+        <div class="team-photo" data-fallback="1">
+          <img src="images/laroussi-fadila.jpeg" alt="السيدة لعروسي فضيلة">
+        </div>
         <h3>السيدة لعروسي فضيلة</h3>
         <p class="team-role">رئيسة مصلحة التكوين والتفتيش</p>
         <p class="team-bio">
@@ -200,7 +233,9 @@
       </div>
 
       <div class="team-card featured">
-        <div class="team-photo gold">2</div>
+        <div class="team-photo gold" data-fallback="2">
+          <img src="images/ramdane-mohamed.jpeg" alt="الأستاذ رمضان محمد">
+        </div>
         <h3>الأستاذ رمضان محمد</h3>
         <p class="team-role">رئيس مكتب التكوين</p>
         <p class="team-bio">
@@ -212,7 +247,9 @@
       </div>
 
       <div class="team-card">
-        <div class="team-photo">3</div>
+        <div class="team-photo" data-fallback="3">
+          <img src="images/saad-naima.jpeg" alt="السيدة ساعد نعيمة">
+        </div>
         <h3>السيدة ساعد نعيمة</h3>
         <p class="team-role">إطارة بمديرية التربية</p>
         <p class="team-bio">
@@ -221,7 +258,9 @@
       </div>
 
       <div class="team-card">
-        <div class="team-photo">4</div>
+        <div class="team-photo" data-fallback="4">
+          <img src="images/ben-dahnoun-badra.jpeg" alt="السيدة بن دهنون بدرة">
+        </div>
         <h3>السيدة بن دهنون بدرة</h3>
         <p class="team-role">إطارة بمديرية التربية</p>
         <p class="team-bio">
@@ -238,5 +277,17 @@
       <span style="color:#c9a227;font-weight:600;">تحت إشراف أستاذ المعلوماتية صايم سفيان</span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.team-photo[data-fallback] img').forEach(function (img) {
+        img.addEventListener('error', function () {
+          var box = img.closest('.team-photo');
+          if (!box) return;
+          box.textContent = box.getAttribute('data-fallback') || '';
+        }, { once: true });
+      });
+    })();
+  </script>
 </body>
 </html>
