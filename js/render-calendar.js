@@ -20,6 +20,10 @@
     'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
   ];
 
+  const daysAr = [
+    'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
+  ];
+
   function parseIsoDate(str) {
     const p = String(str).split('-').map(Number);
     return new Date(p[0], p[1] - 1, p[2]);
@@ -33,8 +37,8 @@
     );
   }
 
-  function formatArDate(dt) {
-    return 'السبت ' + String(dt.getDate()).padStart(2, '0') + ' ' + monthsAr[dt.getMonth()] + ' ' + dt.getFullYear();
+  function formatDateShort(dt) {
+    return daysAr[dt.getDay()] + ' ' + String(dt.getDate()).padStart(2, '0') + ' ' + monthsAr[dt.getMonth()] + ' ' + dt.getFullYear();
   }
 
   function expandBlockDays(blk) {
@@ -58,7 +62,7 @@
   }
 
   function render(data) {
-    const container = document.getElementById('unified-nodes');
+    const container = document.getElementById('spine-nodes');
     if (!container) return;
 
     const hoursPerDay = Number(data.hoursPerDay) || 5;
@@ -88,73 +92,65 @@
 
     setTimeout(function () {
       const bar = document.getElementById('master-progress-fill');
-      const vFill = document.getElementById('unified-track-fill');
+      const fill = document.getElementById('center-spine-fill');
       if (bar) bar.style.width = pct + '%';
-      if (vFill) vFill.style.height = pct + '%';
+      if (fill) fill.style.height = pct + '%';
     }, 120);
 
-    // تحديد اليوم الموافق للشرطة البارقة (أقرب يوم قادم أو اليوم المطابق)
     let activeDay = allDays.find(function (dt) { return sameDay(dt, today); });
     if (!activeDay && allDays.length > 0) {
       activeDay = allDays.find(function (dt) { return dt > today; }) || allDays[allDays.length - 1];
     }
 
-    let stageIndex = 0;
     let html = '';
 
     blocksWithDays.forEach(function (blk) {
       const count = blk.days.length;
       const hours = count * hoursPerDay;
-      const doneInBlock = blk.days.filter(function (dt) { return dt <= today; }).length;
+      const kindCls = blk.kind === 'saturday' ? ' is-saturday' : '';
 
-      if (blk.kind === 'saturday') {
-        blk.days.forEach(function (dt, idx) {
-          const isPast = dt < today;
-          const isToday = activeDay && sameDay(dt, activeDay);
-          const rowCls = 'u-sat-row' + (isToday ? ' is-today' : (isPast ? ' is-done' : ''));
-          const sparkHtml = isToday ? '<span class="sat-spark-orb" title="اليوم الموافق"></span>' : '';
-          const pointerHtml = isToday ? '<span class="here-pointer">← أنت هنا</span>' : '';
-          const statusText = isPast ? 'منقضٍ • ' + hoursPerDay + ' سا' : 'مرتقب • ' + hoursPerDay + ' سا';
+      html +=
+        '<div class="spine-banner' + kindCls + '">' +
+          '<span class="spine-banner-title">' + blk.label + ' (' + blk.dates + ')</span>' +
+          '<span class="spine-banner-meta">' + count + ' أيام • ' + hours + ' سا</span>' +
+        '</div>';
 
-          html +=
-            '<div class="' + rowCls + '">' +
-              '<span class="sat-dash-marker">' +
-                sparkHtml +
-                '<span class="sat-dash-line"></span>' +
-              '</span>' +
-              '<span class="sat-date-label">' + (idx + 1) + '. ' + formatArDate(dt) + '</span>' +
-              pointerHtml +
-              '<span class="sat-meta-tag">' + statusText + '</span>' +
-            '</div>';
-        });
-      } else {
-        stageIndex += 1;
-        const code = blk.code || String(stageIndex);
-        const isDone = count > 0 && doneInBlock === count;
+      blk.days.forEach(function (dt, idx) {
+        const isPast = dt < today;
+        const isToday = activeDay && sameDay(dt, activeDay);
+        const rowCls = 'day-row' + (isToday ? ' is-today' : (isPast ? ' is-done' : ''));
+        const spark = isToday ? '<span class="spark-dot" title="اليوم الموافق"></span>' : '';
+        const here = isToday ? '<span class="here-badge">أنت هنا</span>' : '';
+        const stateLbl = isPast ? 'منقضٍ' : (isToday ? 'اليوم' : 'مرتقب');
+
         html +=
-          '<div class="u-stage-row">' +
-            '<div class="u-stage-orb ' + (isDone ? 'is-done' : '') + '">' +
-              '<span class="orb-n">' + code + '</span>' +
-              '<span class="orb-s">' + count + 'ي</span>' +
+          '<div class="' + rowCls + '">' +
+            '<div class="col-right">' +
+              here +
+              '<span>' + stateLbl + '</span>' +
             '</div>' +
-            '<div>' +
-              '<h3 class="u-stage-title">' + blk.label + '</h3>' +
-              '<span class="u-stage-sub">' + blk.dates + ' — منجز: ' + doneInBlock + ' / ' + count + ' أيام</span>' +
+            '<div class="col-center">' +
+              spark +
+              '<span class="dash-sign"></span>' +
             '</div>' +
-            '<span class="u-stage-pill">' + count + ' أيام • ' + hours + ' سا</span>' +
+            '<div class="col-left">' +
+              '<span>' + (idx + 1) + '. ' + formatDateShort(dt) + '</span>' +
+              '<span class="hrs-mini">' + hoursPerDay + ' سا</span>' +
+            '</div>' +
           '</div>';
-      }
+      });
     });
 
-    const exam = data.exam;
+    const exam = data.exam || {
+      title: 'الامتحانات النهائية ومناقشة المذكرة',
+      dates: '17 و 18 و 19 جويلية 2027',
+      note: 'ختام المسار.'
+    };
+
     html +=
-      '<div class="u-stage-row is-exam">' +
-        '<div class="u-stage-orb is-exam"><span class="orb-n">★</span><span class="orb-s">3أ</span></div>' +
-        '<div>' +
-          '<h3 class="u-stage-title">' + exam.title + '</h3>' +
-          '<span class="u-stage-sub">' + exam.dates + ' — ' + exam.note + '</span>' +
-        '</div>' +
-        '<span class="u-stage-pill">الختام</span>' +
+      '<div class="spine-banner is-exam">' +
+        '<span class="spine-banner-title">★ ' + exam.title + ' — ' + exam.dates + '</span>' +
+        '<span class="spine-banner-meta">' + exam.note + '</span>' +
       '</div>';
 
     container.innerHTML = html;
