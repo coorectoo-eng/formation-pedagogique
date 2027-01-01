@@ -1,77 +1,66 @@
 (function () {
-  // بيانات احتياطية مطابقة للرزنامة الرسمية (51 يوماً = 255 ساعة)
   const FALLBACK_DATA = {
     hoursPerDay: 5,
     exam: {
-      title: 'الامتحانات',
+      title: 'الامتحانات النهائية',
       dates: '17 – 19 جويلية 2027',
-      subtitle: 'الختام والمناقشة'
+      note: 'امتحان نهاية التكوين ومناقشة مذكرة نهاية التكوين (3 أيام).'
     },
-    stages: [
-      { id: 'stage-1', code: '1', label: 'المرحلة 1', dates: '19 – 31 ديسمبر 2026', start: '2026-12-19', end: '2026-12-31' },
-      { id: 'stage-2', code: '2', label: 'المرحلة 2', dates: '20 مارس – 01 أفريل 2027', start: '2027-03-20', end: '2027-04-01' },
-      { id: 'stage-3', code: '3', label: 'المرحلة 3', dates: '03 – 15 جويلية 2027', start: '2027-07-03', end: '2027-07-15' }
-    ],
-    saturdayBlocks: [
-      { id: 'sat-block-1', start: '2027-01-02', end: '2027-03-06' },
-      { id: 'sat-block-2', start: '2027-04-10', end: '2027-05-22' }
+    blocks: [
+      { id: 'stage-1', kind: 'stage', label: 'المرحلة 1 (عطلة الشتاء)', dates: '19 – 31 ديسمبر 2026', mode: 'no-friday', start: '2026-12-19', end: '2026-12-31' },
+      { id: 'sat-1',   kind: 'saturday', label: 'أيام السبت (1)', dates: '02 جانفي – 06 مارس 2027', mode: 'saturday-only', start: '2027-01-02', end: '2027-03-06' },
+      { id: 'stage-2', kind: 'stage', label: 'المرحلة 2 (عطلة الربيع)', dates: '20 مارس – 01 أفريل 2027', mode: 'no-friday', start: '2027-03-20', end: '2027-04-01' },
+      { id: 'sat-2',   kind: 'saturday', label: 'أيام السبت (2)', dates: '10 أفريل – 22 ماي 2027', mode: 'saturday-only', start: '2027-04-10', end: '2027-05-22' },
+      { id: 'stage-3', kind: 'stage', label: 'المرحلة 3 (المكثفة)', dates: '03 – 15 جويلية 2027', mode: 'no-friday', start: '2027-07-03', end: '2027-07-15' }
     ]
   };
 
+  const monthsAr = [
+    'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
+    'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+  ];
+
   function parseIsoDate(str) {
-    const parts = str.split('-').map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]);
+    const p = str.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
   }
 
-  function expandRangeNoFriday(startStr, endStr) {
-    const start = parseIsoDate(startStr);
-    const end = parseIsoDate(endStr);
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function formatArDate(dt) {
+    return String(dt.getDate()).padStart(2, '0') + ' ' + monthsAr[dt.getMonth()] + ' ' + dt.getFullYear();
+  }
+
+  function expandBlockDays(blk) {
+    const start = parseIsoDate(blk.start);
+    const end = parseIsoDate(blk.end);
     const list = [];
     for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-      if (cur.getDay() !== 5) {
-        list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      const dow = cur.getDay();
+      if (blk.mode === 'saturday-only') {
+        if (dow === 6) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      } else {
+        if (dow !== 5) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
       }
     }
     return list;
   }
 
-  function expandSaturdaysOnly(startStr, endStr) {
-    const start = parseIsoDate(startStr);
-    const end = parseIsoDate(endStr);
-    const list = [];
-    for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-      if (cur.getDay() === 6) {
-        list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-      }
-    }
-    return list;
-  }
+  function renderCalendar(data) {
+    const grid = document.getElementById('blocks-grid');
+    if (!grid) return;
 
-  function computeMetrics(data) {
     const hoursPerDay = data.hoursPerDay || 5;
-    const allDays = [];
-
-    const stageMetrics = (data.stages || []).map(function (st) {
-      const days = expandRangeNoFriday(st.start, st.end);
-      allDays.push.apply(allDays, days);
-      return Object.assign({}, st, {
-        daysCount: days.length,
-        hoursCount: days.length * hoursPerDay
-      });
-    });
-
-    const satMetrics = (data.saturdayBlocks || []).map(function (blk) {
-      const sats = expandSaturdaysOnly(blk.start, blk.end);
-      allDays.push.apply(allDays, sats);
-      return Object.assign({}, blk, {
-        count: sats.length,
-        hoursCount: sats.length * hoursPerDay
-      });
-    });
-
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
+    const blocksWithDays = (data.blocks || []).map(function (blk) {
+      return Object.assign({}, blk, { days: expandBlockDays(blk) });
+    });
+
+    const allDays = blocksWithDays.reduce(function (acc, b) { return acc.concat(b.days); }, []);
     const totalDays = allDays.length;
     const totalHours = totalDays * hoursPerDay;
     const doneDays = allDays.filter(function (dt) { return dt <= today; }).length;
@@ -80,92 +69,77 @@
     const remHours = remDays * hoursPerDay;
     const pct = totalHours > 0 ? Math.round((doneHours / totalHours) * 100) : 0;
 
-    return {
-      hoursPerDay: hoursPerDay,
-      totalDays: totalDays,
-      totalHours: totalHours,
-      doneDays: doneDays,
-      remDays: remDays,
-      doneHours: doneHours,
-      remHours: remHours,
-      pct: pct,
-      stageMetrics: stageMetrics,
-      satMetrics: satMetrics,
-      exam: data.exam
-    };
-  }
-
-  function renderHomeWidget(metrics) {
-    const pctEl = document.getElementById('idx-pct');
-    const doneEl = document.getElementById('idx-done');
-    const remEl = document.getElementById('idx-rem');
-    const totalEl = document.getElementById('idx-total-label');
-    if (!pctEl || !doneEl || !remEl) return;
-
-    pctEl.textContent = metrics.pct + '%';
-    doneEl.textContent = metrics.doneHours + ' سا';
-    remEl.textContent = metrics.remHours + ' سا';
-    if (totalEl) totalEl.textContent = 'تقدم التكوين النظري (' + metrics.totalHours + ' ساعة)';
-  }
-
-  function renderCalendarPage(metrics) {
-    const rowEl = document.getElementById('h-stages-row');
-    const gapsEl = document.getElementById('h-sat-gaps-below');
-    if (!rowEl) return;
-
-    document.getElementById('pct-value').textContent = metrics.pct + '%';
-    document.getElementById('hours-done').textContent = metrics.doneHours + ' سا';
-    document.getElementById('hours-rem').textContent = metrics.remHours + ' سا';
-    document.getElementById('hours-total').textContent = metrics.totalHours + ' سا';
-    document.getElementById('days-done-sub').textContent = metrics.doneDays + ' يوم × ' + metrics.hoursPerDay + ' سا';
-    document.getElementById('days-rem-sub').textContent = metrics.remDays + ' يوم متبقٍ';
-    document.getElementById('days-total-sub').textContent = metrics.totalDays + ' يوماً × ' + metrics.hoursPerDay + ' ساعات';
-
-    const stagesHtml = metrics.stageMetrics.map(function (st) {
-      return (
-        '<div class="h-stage is-cycle">' +
-          '<div class="h-stage-circle">' + st.code + '</div>' +
-          '<div class="h-stage-label">' + st.label + '</div>' +
-          '<div class="h-stage-dates">' + st.dates + '</div>' +
-          '<span class="h-stage-hours">' + st.daysCount + ' يوماً • ' + st.hoursCount + ' سا</span>' +
-        '</div>'
-      );
-    }).join('');
-
-    const exam = metrics.exam || { title: 'الامتحانات', dates: '17 – 19 جويلية 2027', subtitle: 'الختام والمناقشة' };
-    rowEl.innerHTML = stagesHtml +
-      '<div class="h-stage is-exam">' +
-        '<div class="h-stage-circle">★</div>' +
-        '<div class="h-stage-label">' + exam.title + '</div>' +
-        '<div class="h-stage-dates">' + exam.dates + '</div>' +
-        '<span class="h-stage-hours">' + exam.subtitle + '</span>' +
-      '</div>';
-
-    if (gapsEl) {
-      const positions = ['37.5%', '62.5%'];
-      gapsEl.innerHTML = (metrics.satMetrics || []).slice(0, 2).map(function (blk, idx) {
-        return (
-          '<div class="h-sat-gap-pill" style="right:' + positions[idx] + ';">' +
-            'بين الدورتين: ' + blk.count + ' أيام سبت (' + blk.hoursCount + ' سا)' +
-          '</div>'
-        );
-      }).join('');
-    }
+    document.getElementById('pct-value').textContent = pct + '%';
+    document.getElementById('hours-done').textContent = doneHours + ' سا';
+    document.getElementById('hours-rem').textContent = remHours + ' سا';
+    document.getElementById('hours-total').textContent = totalHours + ' سا';
+    document.getElementById('days-done-sub').textContent = doneDays + ' يوم × ' + hoursPerDay + ' سا';
+    document.getElementById('days-rem-sub').textContent = remDays + ' يوم متبقٍ';
+    document.getElementById('days-total-sub').textContent = totalDays + ' يوماً × ' + hoursPerDay + ' ساعات';
 
     setTimeout(function () {
       const bar = document.getElementById('master-progress-fill');
-      const rail = document.getElementById('h-rail-progress');
-      const dot = document.getElementById('today-glow-dot');
-      if (bar) bar.style.width = metrics.pct + '%';
-      if (rail) rail.style.width = metrics.pct + '%';
-      if (dot) dot.style.right = metrics.pct + '%';
+      if (bar) bar.style.width = pct + '%';
     }, 120);
-  }
 
-  function apply(data) {
-    const metrics = computeMetrics(data);
-    renderHomeWidget(metrics);
-    renderCalendarPage(metrics);
+    // تحديد الدائرة التي تبرق: اليوم المطابق، وإلا أول يوم قادم
+    let activeDay = allDays.find(function (dt) { return sameDay(dt, today); });
+    if (!activeDay) {
+      activeDay = allDays.find(function (dt) { return dt > today; }) || allDays[allDays.length - 1];
+    }
+
+    let html = '';
+    blocksWithDays.forEach(function (blk) {
+      const dotsHtml = blk.days.map(function (dt, idx) {
+        const isDone = dt < today;
+        const isToday = activeDay && sameDay(dt, activeDay);
+        const cls = 'day-dot' + (isToday ? ' is-today' : (isDone ? ' is-done' : ''));
+        const label = formatArDate(dt);
+        return (
+          '<span class="day-dot-wrap">' +
+            '<button type="button" class="' + cls + '" data-label="' + label + '" title="' + label + '">' + (idx + 1) + '</button>' +
+          '</span>'
+        );
+      }).join('');
+
+      html +=
+        '<div class="block-box kind-' + blk.kind + '">' +
+          '<div class="block-top">' +
+            '<div>' +
+              '<h3 class="block-label">' + blk.label + '</h3>' +
+              '<span class="block-dates">' + blk.dates + '</span>' +
+            '</div>' +
+            '<span class="block-badge">' + blk.days.length + ' دوائر • ' + (blk.days.length * hoursPerDay) + ' سا</span>' +
+          '</div>' +
+          '<div class="dots-rect">' + dotsHtml + '</div>' +
+        '</div>';
+    });
+
+    const exam = data.exam || { title: 'الامتحانات النهائية', dates: '17 – 19 جويلية 2027', note: 'امتحان نهاية التكوين ومناقشة المذكرة.' };
+    html +=
+      '<div class="block-box kind-exam">' +
+        '<div class="block-top">' +
+          '<div>' +
+            '<h3 class="block-label">' + exam.title + '</h3>' +
+            '<span class="block-dates">' + exam.dates + '</span>' +
+          '</div>' +
+          '<span class="block-badge">الختام ★</span>' +
+        '</div>' +
+        '<p class="exam-note">' + exam.note + '</p>' +
+      '</div>';
+
+    grid.innerHTML = html;
+
+    const infoEl = document.getElementById('selected-day-info');
+    if (activeDay && infoEl) {
+      infoEl.textContent = 'اليوم المحدد على المسار: ' + formatArDate(activeDay) + ' (5 ساعات تكوينية).';
+    }
+
+    grid.querySelectorAll('.day-dot').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (infoEl) infoEl.textContent = 'التاريخ المحدد: ' + btn.dataset.label + ' — الحجم الساعي: 5 ساعات.';
+      });
+    });
   }
 
   fetch('data/calendar.json')
@@ -173,8 +147,8 @@
       if (!res.ok) throw new Error('fallback');
       return res.json();
     })
-    .then(apply)
+    .then(renderCalendar)
     .catch(function () {
-      apply(FALLBACK_DATA);
+      renderCalendar(FALLBACK_DATA);
     });
 })();
