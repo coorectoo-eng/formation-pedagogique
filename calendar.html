@@ -23,7 +23,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-size: 0.95rem;
     }
 
@@ -36,29 +36,11 @@
       box-shadow: 0 4px 12px rgba(27, 67, 50, 0.2);
     }
 
-    .progress-bar-wrap {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #1b4332, #c9a227);
-      border-radius: 999px;
-      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* أزرار التصفية */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .filter-btn {
@@ -85,86 +67,103 @@
       color: #ffffff;
     }
 
-    /* المسار العمودي */
-    .v-timeline {
+    /* المسار الأفقي القابل للسحب */
+    .h-scroll-wrap {
       position: relative;
-      padding-right: 46px;
-      margin: 10px 0 8px;
+      overflow-x: auto;
+      padding: 28px 14px 22px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #ffffff;
+      scrollbar-width: thin;
     }
 
-    .v-timeline::before {
+    .h-timeline {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      min-width: max-content;
+      padding-top: 26px;
+    }
+
+    .h-timeline::before {
       content: "";
       position: absolute;
-      top: 12px;
-      bottom: 12px;
-      right: 17px;
-      width: 4px;
-      background: linear-gradient(180deg, #1b4332 0%, #c9a227 55%, #991b1b 100%);
+      top: 43px;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #1b4332 0%, #c9a227 65%, #991b1b 100%);
       border-radius: 999px;
       opacity: 0.35;
+      z-index: 1;
     }
 
-    .v-item {
+    .h-item {
       position: relative;
-      margin-bottom: 20px;
-      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 170px;
+      flex-shrink: 0;
+      z-index: 2;
+      cursor: pointer;
     }
 
-    .v-item:last-child {
-      margin-bottom: 0;
-    }
-
-    /* العقدة (الدائرة) على الخط العمودي */
-    .v-node {
-      position: absolute;
-      right: -46px;
-      top: 14px;
-      width: 36px;
-      height: 36px;
+    /* الدائرة على الخط الأفقي */
+    .h-node {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
       font-weight: 800;
+      font-size: 0.9rem;
       background: #ffffff;
       border: 3px solid #94a3b8;
       color: #334155;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
-      z-index: 2;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      margin-bottom: 12px;
+      transition: transform 0.2s ease;
     }
 
-    .v-item.type-cycle .v-node {
+    .h-item:hover .h-node {
+      transform: scale(1.08);
+    }
+
+    .h-item.type-cycle .h-node {
       background: #1b4332;
       border-color: #1b4332;
       color: #ffffff;
     }
 
-    .v-item.type-saturday .v-node {
-      width: 30px;
-      height: 30px;
-      right: -43px;
-      top: 10px;
-      background: #ffffff;
+    .h-item.type-saturday .h-node {
+      width: 32px;
+      height: 32px;
+      margin-top: 3px;
+      margin-bottom: 15px;
+      background: #fffdf5;
       border: 3px dashed #c9a227;
       color: #8a6d14;
       font-size: 0.8rem;
     }
 
-    .v-item.type-memo .v-node {
+    .h-item.type-memo .h-node {
       background: #c9a227;
       border-color: #8a6d14;
       color: #ffffff;
     }
 
-    .v-item.type-exam .v-node {
+    .h-item.type-exam .h-node {
       background: #991b1b;
       border-color: #7f1d1d;
       color: #ffffff;
     }
 
-    .v-item.is-current .v-node {
-      box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.3);
+    .h-item.is-current .h-node {
+      box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.32);
       animation: pulseRing 2s infinite;
     }
 
@@ -174,120 +173,68 @@
       100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
     }
 
-    /* البطاقة بجانب الدائرة */
-    .v-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-right: 5px solid #94a3b8;
-      border-radius: 12px;
-      padding: 14px 18px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .v-card:hover {
-      transform: translateX(-4px);
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-    }
-
-    /* تمييز الدورات */
-    .v-item.type-cycle .v-card {
-      border-right-color: #1b4332;
-      background: linear-gradient(135deg, #f4faf6 0%, #ffffff 100%);
-    }
-
-    /* تمييز أيام السبت: شكل كبسولة خفيفة بجانب الدائرة */
-    .v-item.type-saturday .v-card {
-      border-style: dashed;
-      border-color: #cbd5e1;
-      border-right: 4px solid #c9a227;
+    /* البطاقة أسفل الدائرة (مرتبة عمودياً داخل العمود) */
+    .h-card {
+      width: 100%;
+      text-align: center;
       background: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 999px;
-      display: inline-block;
-      min-width: min(100%, 420px);
+      border: 1.5px solid #e2e8f0;
+      border-top: 4px solid #94a3b8;
+      border-radius: 12px;
+      padding: 10px 10px 12px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    /* تمييز المذكرات */
-    .v-item.type-memo .v-card {
-      border-right-color: #c9a227;
+    .h-item.type-cycle .h-card {
+      border-top-color: #1b4332;
+      background: #f4faf6;
+    }
+
+    .h-item.type-saturday .h-card {
+      border-top-color: #c9a227;
+      background: #ffffff;
+      border-style: dashed;
+      border-top-style: solid;
+    }
+
+    .h-item.type-memo .h-card {
+      border-top-color: #c9a227;
       background: #fffdf5;
     }
 
-    /* تمييز الامتحانات */
-    .v-item.type-exam .v-card {
-      border-right-color: #991b1b;
+    .h-item.type-exam .h-card {
+      border-top-color: #991b1b;
       background: #fef2f2;
     }
 
-    .v-item.is-selected .v-card {
-      box-shadow: 0 10px 26px rgba(201, 162, 39, 0.22);
+    .h-item.is-selected .h-card {
       border-color: #c9a227;
+      box-shadow: 0 8px 20px rgba(201, 162, 39, 0.22);
     }
 
-    .v-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .h-tag {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #64748b;
       margin-bottom: 4px;
     }
 
-    .v-date-pill {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .v-item.type-cycle .v-date-pill { background: #d1fae5; color: #065f46; }
-    .v-item.type-saturday .v-date-pill { background: #fef3c7; color: #92400e; }
-    .v-item.type-memo .v-date-pill { background: #fde68a; color: #78350f; }
-    .v-item.type-exam .v-date-pill { background: #fee2e2; color: #991b1b; }
-
-    .v-type-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    .v-title {
-      margin: 2px 0 4px;
-      font-size: 1.04rem;
-      color: #0f172a;
+    .h-title {
+      display: block;
+      font-size: 0.88rem;
       font-weight: 800;
-    }
-
-    .v-item.type-saturday .v-title {
-      font-size: 0.95rem;
-      margin-bottom: 0;
-    }
-
-    .v-desc {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: #475569;
-      line-height: 1.65;
+      color: #0f172a;
+      line-height: 1.45;
     }
 
     .stage-detail-card {
-      margin-top: 22px;
+      margin-top: 18px;
       padding: 15px 18px;
       border-radius: 12px;
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-right: 5px solid #1b4332;
-    }
-
-    @media (max-width: 600px) {
-      .v-timeline { padding-right: 38px; }
-      .v-timeline::before { right: 13px; }
-      .v-node { right: -38px; width: 30px; height: 30px; font-size: 0.8rem; }
-      .v-item.type-saturday .v-node { right: -35px; width: 24px; height: 24px; }
-      .v-item.type-saturday .v-card { border-radius: 14px; min-width: 100%; }
     }
   </style>
 </head>
@@ -323,21 +270,17 @@
 
   <section class="page-hero">
     <h1>الرزنامة الزمنية للتكوين</h1>
-    <p>مسار عمودي متكامل يميّز بين الدورات الثلاث وأيام السبت وتسليم المذكرات والامتحانات</p>
+    <p>مسار أفقي متكامل يضم الدورات الثلاث وجميع أيام السبت بتواريخها الكاملة والمذكرات والامتحانات</p>
   </section>
 
   <div class="page-wrap">
     <div class="content-card">
-      <h2>مسار التكوين المتخصص (من الأعلى إلى الأسفل)</h2>
+      <h2>مسار التكوين المتخصص (من دورة 1 إلى الامتحانات)</h2>
 
       <div class="timeline-box">
         <div class="timeline-header-meta">
           <span id="current-stage-badge" class="current-stage-badge">المرحلة الحالية: جاري التحديد...</span>
           <span id="progress-percent" style="color:#475569;font-weight:700;">نسبة التقدم: 0%</span>
-        </div>
-
-        <div class="progress-bar-wrap">
-          <div id="timeline-progress" class="progress-bar-fill"></div>
         </div>
 
         <div class="filter-bar" aria-label="تصفية محطات الرزنامة">
@@ -347,7 +290,9 @@
           <button type="button" class="filter-btn" data-filter="milestone">المذكرات والامتحانات</button>
         </div>
 
-        <div id="v-timeline" class="v-timeline"></div>
+        <div class="h-scroll-wrap">
+          <div id="h-timeline" class="h-timeline"></div>
+        </div>
 
         <div id="stage-detail" class="stage-detail-card">
           <strong id="detail-title" style="color:#1b4332;display:block;margin-bottom:4px;"></strong>
@@ -366,30 +311,51 @@
 
   <script>
     (function () {
-      const stages = [
+      const monthsAr = [
+        'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
+        'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+      ];
+
+      function formatFullSaturday(date) {
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = monthsAr[date.getMonth()];
+        const year = date.getFullYear();
+        return 'السبت ' + day + ' ' + month + ' ' + year;
+      }
+
+      // توليد جميع أيام السبت من 19 ديسمبر 2026 إلى 19 جويلية 2027
+      const saturdays = [];
+      const startSat = new Date(2026, 11, 19);
+      const endDate = new Date(2027, 6, 19);
+      let satCount = 1;
+
+      for (let d = new Date(startSat); d <= endDate; d.setDate(d.getDate() + 7)) {
+        const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        saturdays.push({
+          id: 'sat-' + satCount,
+          type: 'saturday',
+          typeLabel: 'يوم سبت',
+          nodeText: 'س',
+          dateLabel: formatFullSaturday(copy),
+          title: formatFullSaturday(copy),
+          start: copy,
+          end: copy,
+          desc: 'حصة / محطة يوم السبت بتاريخ ' + formatFullSaturday(copy) + '.'
+        });
+        satCount++;
+      }
+
+      const baseMilestones = [
         {
           id: 'cycle-1',
           type: 'cycle',
           typeLabel: 'دورة تكوينية',
           nodeText: '1',
           dateLabel: '19 – 31 ديسمبر 2026',
-          title: 'الدورة التكوينية الأولى',
-          pos: 15,
+          title: 'الدورة 1',
           start: new Date(2026, 11, 19),
           end: new Date(2026, 11, 31),
           desc: 'انطلاق التكوين النظري (19 – 31 ديسمبر 2026) ومتابعة الوحدات الأولى.'
-        },
-        {
-          id: 'sat-1-2',
-          type: 'saturday',
-          typeLabel: 'يوم سبت',
-          nodeText: 'س',
-          dateLabel: 'جانفي 2027 (السبت)',
-          title: 'السبت — فاصل بين الدورة 1 والدورة 2',
-          pos: 30,
-          start: new Date(2027, 0, 1),
-          end: new Date(2027, 0, 31),
-          desc: 'محطة السبت الفاصلة بين الدورة 1 والدورة 2 للمتابعة والتأطير. يمكنك تعديل التاريخ الدقيق داخل الكود.'
         },
         {
           id: 'cycle-2',
@@ -397,23 +363,10 @@
           typeLabel: 'دورة تكوينية',
           nodeText: '2',
           dateLabel: 'فيفري – مارس 2027',
-          title: 'الدورة التكوينية الثانية',
-          pos: 48,
+          title: 'الدورة 2',
           start: new Date(2027, 1, 1),
           end: new Date(2027, 2, 31),
           desc: 'مواصلة التكوين ضمن الدورة 2 وتعميق التطبيقات الميدانية.'
-        },
-        {
-          id: 'sat-2-3',
-          type: 'saturday',
-          typeLabel: 'يوم سبت',
-          nodeText: 'س',
-          dateLabel: 'أفريل 2027 (السبت)',
-          title: 'السبت — فاصل بين الدورة 2 والدورة 3',
-          pos: 62,
-          start: new Date(2027, 3, 1),
-          end: new Date(2027, 3, 30),
-          desc: 'محطة السبت الفاصلة بين الدورة 2 والدورة 3 لتقييم الإنجاز. يمكنك تعديل التاريخ الدقيق داخل الكود.'
         },
         {
           id: 'cycle-3',
@@ -421,8 +374,7 @@
           typeLabel: 'دورة تكوينية',
           nodeText: '3',
           dateLabel: 'ماي – جوان 2027',
-          title: 'الدورة التكوينية الثالثة',
-          pos: 76,
+          title: 'الدورة 3',
           start: new Date(2027, 4, 1),
           end: new Date(2027, 5, 20),
           desc: 'الدورة 3 واستكمال آخر الوحدات التكوينية.'
@@ -433,8 +385,7 @@
           typeLabel: 'تسليم المذكرات',
           nodeText: '📄',
           dateLabel: '21 جوان – 16 جويلية 2027',
-          title: 'تقديم وإيداع المذكرات',
-          pos: 88,
+          title: 'تقديم المذكرات',
           start: new Date(2027, 5, 21),
           end: new Date(2027, 6, 16),
           desc: 'إيداع وتقديم مذكرات نهاية التكوين وفق الآجال المحددة.'
@@ -445,16 +396,19 @@
           typeLabel: 'امتحانات نهائية',
           nodeText: '★',
           dateLabel: '17 – 19 جويلية 2027',
-          title: 'امتحانات نهاية التكوين',
-          pos: 100,
+          title: 'الامتحانات',
           start: new Date(2027, 6, 17),
           end: new Date(2027, 6, 19),
           desc: 'امتحانات نهاية التكوين المتخصص (17 و 18 و 19 جويلية 2027).'
         }
       ];
 
-      const container = document.getElementById('v-timeline');
-      const progressEl = document.getElementById('timeline-progress');
+      // دمج الدورات والمذكرات والامتحانات مع جميع أيام السبت وترتيبها زمنياً
+      const stages = baseMilestones.concat(saturdays).sort(function (a, b) {
+        return a.start - b.start;
+      });
+
+      const container = document.getElementById('h-timeline');
       const badgeEl = document.getElementById('current-stage-badge');
       const percentEl = document.getElementById('progress-percent');
       const detailTitle = document.getElementById('detail-title');
@@ -477,15 +431,17 @@
 
       function selectStage(index, isAuto) {
         const stage = stages[index];
-        progressEl.style.width = stage.pos + '%';
-        percentEl.textContent = 'نسبة التقدم: ' + stage.pos + '%';
+        const pct = Math.round(((index + 1) / stages.length) * 100);
+        percentEl.textContent = 'نسبة التقدم: ' + pct + '%';
+
         if (isAuto) {
           badgeEl.textContent = 'المرحلة الحالية: ' + stage.title;
         }
+
         detailTitle.textContent = stage.title + ' — ' + stage.dateLabel;
         detailDesc.textContent = stage.desc;
 
-        container.querySelectorAll('.v-item').forEach(function (item) {
+        container.querySelectorAll('.h-item').forEach(function (item) {
           item.classList.remove('is-selected');
           if (Number(item.dataset.index) === index) {
             item.classList.add('is-selected');
@@ -501,22 +457,17 @@
           if (filter === 'milestone' && stage.type !== 'memo' && stage.type !== 'exam') return;
 
           const item = document.createElement('div');
-          item.className = 'v-item type-' + stage.type + (index === currentIndex ? ' is-current' : '');
+          item.className = 'h-item type-' + stage.type + (index === currentIndex ? ' is-current' : '');
           item.dataset.index = index;
 
-          const showDesc = stage.type !== 'saturday' ? '<p class="v-desc">' + stage.desc + '</p>' : '';
           item.innerHTML =
-            '<div class="v-node" title="' + stage.typeLabel + '">' + stage.nodeText + '</div>' +
-            '<div class="v-card">' +
-              '<div class="v-top">' +
-                '<span class="v-date-pill">' + stage.dateLabel + '</span>' +
-                '<span class="v-type-label">' + stage.typeLabel + '</span>' +
-              '</div>' +
-              '<h3 class="v-title">' + stage.title + '</h3>' +
-              showDesc +
+            '<div class="h-node" title="' + stage.typeLabel + '">' + stage.nodeText + '</div>' +
+            '<div class="h-card">' +
+              '<span class="h-tag">' + stage.typeLabel + '</span>' +
+              '<span class="h-title">' + stage.dateLabel + '</span>' +
             '</div>';
 
-          item.querySelector('.v-card').addEventListener('click', function () {
+          item.addEventListener('click', function () {
             selectStage(index, false);
           });
 
