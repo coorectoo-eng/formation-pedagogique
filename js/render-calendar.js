@@ -2,16 +2,16 @@
   const FALLBACK_DATA = {
     hoursPerDay: 5,
     exam: {
-      title: 'الامتحانات النهائية',
-      dates: '17 – 19 جويلية 2027',
-      note: 'امتحان نهاية التكوين ومناقشة مذكرة نهاية التكوين (3 أيام).'
+      title: 'الامتحانات النهائية ومناقشة المذكرة',
+      dates: '17 و 18 و 19 جويلية 2027',
+      note: 'ختام المسار بعد استكمال 51 يوماً تكوينياً (255 ساعة).'
     },
     blocks: [
-      { id: 'stage-1', kind: 'stage', label: 'المرحلة 1 (عطلة الشتاء)', dates: '19 – 31 ديسمبر 2026', mode: 'no-friday', start: '2026-12-19', end: '2026-12-31' },
-      { id: 'sat-1',   kind: 'saturday', label: 'أيام السبت (1)', dates: '02 جانفي – 06 مارس 2027', mode: 'saturday-only', start: '2027-01-02', end: '2027-03-06' },
-      { id: 'stage-2', kind: 'stage', label: 'المرحلة 2 (عطلة الربيع)', dates: '20 مارس – 01 أفريل 2027', mode: 'no-friday', start: '2027-03-20', end: '2027-04-01' },
-      { id: 'sat-2',   kind: 'saturday', label: 'أيام السبت (2)', dates: '10 أفريل – 22 ماي 2027', mode: 'saturday-only', start: '2027-04-10', end: '2027-05-22' },
-      { id: 'stage-3', kind: 'stage', label: 'المرحلة 3 (المكثفة)', dates: '03 – 15 جويلية 2027', mode: 'no-friday', start: '2027-07-03', end: '2027-07-15' }
+      { id: 'stage-1', kind: 'stage', code: '1', label: 'المرحلة 1 (عطلة الشتاء)', dates: '19 – 31 ديسمبر 2026', mode: 'no-friday', start: '2026-12-19', end: '2026-12-31' },
+      { id: 'sat-1',   kind: 'saturday', label: 'أيام السبت — الفترة الأولى', dates: '02 جانفي – 06 مارس 2027', mode: 'saturday-only', start: '2027-01-02', end: '2027-03-06' },
+      { id: 'stage-2', kind: 'stage', code: '2', label: 'المرحلة 2 (عطلة الربيع)', dates: '20 مارس – 01 أفريل 2027', mode: 'no-friday', start: '2027-03-20', end: '2027-04-01' },
+      { id: 'sat-2',   kind: 'saturday', label: 'أيام السبت — الفترة الثانية', dates: '10 أفريل – 22 ماي 2027', mode: 'saturday-only', start: '2027-04-10', end: '2027-05-22' },
+      { id: 'stage-3', kind: 'stage', code: '3', label: 'المرحلة 3 (المكثفة)', dates: '03 – 15 جويلية 2027', mode: 'no-friday', start: '2027-07-03', end: '2027-07-15' }
     ]
   };
 
@@ -21,12 +21,16 @@
   ];
 
   function parseIsoDate(str) {
-    const p = str.split('-').map(Number);
+    const p = String(str).split('-').map(Number);
     return new Date(p[0], p[1] - 1, p[2]);
   }
 
   function sameDay(a, b) {
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    return (
+      a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate()
+    );
   }
 
   function formatArDate(dt) {
@@ -40,19 +44,26 @@
     for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
       const dow = cur.getDay();
       if (blk.mode === 'saturday-only') {
-        if (dow === 6) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-      } else {
-        if (dow !== 5) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+        if (dow === 6) {
+          list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+        }
+      } else if (dow !== 5) {
+        list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
       }
     }
     return list;
   }
 
-  function renderCalendar(data) {
-    const grid = document.getElementById('blocks-grid');
-    if (!grid) return;
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
 
-    const hoursPerDay = data.hoursPerDay || 5;
+  function renderCalendar(data) {
+    const container = document.getElementById('vertical-nodes');
+    if (!container) return;
+
+    const hoursPerDay = Number(data.hoursPerDay) || 5;
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
@@ -60,7 +71,10 @@
       return Object.assign({}, blk, { days: expandBlockDays(blk) });
     });
 
-    const allDays = blocksWithDays.reduce(function (acc, b) { return acc.concat(b.days); }, []);
+    const allDays = blocksWithDays.reduce(function (acc, b) {
+      return acc.concat(b.days);
+    }, []);
+
     const totalDays = allDays.length;
     const totalHours = totalDays * hoursPerDay;
     const doneDays = allDays.filter(function (dt) { return dt <= today; }).length;
@@ -69,86 +83,126 @@
     const remHours = remDays * hoursPerDay;
     const pct = totalHours > 0 ? Math.round((doneHours / totalHours) * 100) : 0;
 
-    document.getElementById('pct-value').textContent = pct + '%';
-    document.getElementById('hours-done').textContent = doneHours + ' سا';
-    document.getElementById('hours-rem').textContent = remHours + ' سا';
-    document.getElementById('hours-total').textContent = totalHours + ' سا';
-    document.getElementById('days-done-sub').textContent = doneDays + ' يوم × ' + hoursPerDay + ' سا';
-    document.getElementById('days-rem-sub').textContent = remDays + ' يوم متبقٍ';
-    document.getElementById('days-total-sub').textContent = totalDays + ' يوماً × ' + hoursPerDay + ' ساعات';
+    setText('pct-value', pct + '%');
+    setText('hours-done', doneHours + ' سا');
+    setText('hours-rem', remHours + ' سا');
+    setText('hours-total', totalHours + ' سا');
+    setText('days-done-sub', doneDays + ' يوم × ' + hoursPerDay + ' سا');
+    setText('days-rem-sub', remDays + ' يوم متبقٍ');
+    setText('days-total-sub', totalDays + ' يوماً × ' + hoursPerDay + ' ساعات');
 
     setTimeout(function () {
       const bar = document.getElementById('master-progress-fill');
+      const vFill = document.getElementById('vertical-track-fill');
       if (bar) bar.style.width = pct + '%';
+      if (vFill) vFill.style.height = pct + '%';
     }, 120);
 
-    // تحديد الدائرة التي تبرق: اليوم المطابق، وإلا أول يوم قادم
     let activeDay = allDays.find(function (dt) { return sameDay(dt, today); });
-    if (!activeDay) {
+    if (!activeDay && allDays.length > 0) {
       activeDay = allDays.find(function (dt) { return dt > today; }) || allDays[allDays.length - 1];
     }
 
+    let stageIndex = 0;
     let html = '';
-    blocksWithDays.forEach(function (blk) {
-      const dotsHtml = blk.days.map(function (dt, idx) {
-        const isDone = dt < today;
-        const isToday = activeDay && sameDay(dt, activeDay);
-        const cls = 'day-dot' + (isToday ? ' is-today' : (isDone ? ' is-done' : ''));
-        const label = formatArDate(dt);
-        return (
-          '<span class="day-dot-wrap">' +
-            '<button type="button" class="' + cls + '" data-label="' + label + '" title="' + label + '">' + (idx + 1) + '</button>' +
-          '</span>'
-        );
-      }).join('');
 
-      html +=
-        '<div class="block-box kind-' + blk.kind + '">' +
-          '<div class="block-top">' +
-            '<div>' +
-              '<h3 class="block-label">' + blk.label + '</h3>' +
-              '<span class="block-dates">' + blk.dates + '</span>' +
+    blocksWithDays.forEach(function (blk) {
+      const count = blk.days.length;
+      const hours = count * hoursPerDay;
+      const doneInBlock = blk.days.filter(function (dt) { return dt <= today; }).length;
+      const isDone = count > 0 && doneInBlock === count;
+
+      if (blk.kind === 'saturday') {
+        const beads = blk.days.map(function (dt, idx) {
+          const past = dt < today;
+          const isToday = activeDay && sameDay(dt, activeDay);
+          const cls = 'sat-bead-btn' + (isToday ? ' is-today' : (past ? ' is-done' : ''));
+          const label = 'السبت ' + formatArDate(dt);
+          return (
+            '<button type="button" class="' + cls + '" data-label="' + label + '" title="' + label + '">' +
+              (idx + 1) +
+            '</button>'
+          );
+        }).join('');
+
+        html +=
+          '<div class="v-node">' +
+            '<div class="v-sat-group">' +
+              '<div class="v-sat-head">' +
+                '<span>' + blk.label + ' (' + blk.dates + ')</span>' +
+                '<span>' + count + ' دوائر سبت • ' + hours + ' سا</span>' +
+              '</div>' +
+              '<div class="sat-beads-line">' + beads + '</div>' +
             '</div>' +
-            '<span class="block-badge">' + blk.days.length + ' دوائر • ' + (blk.days.length * hoursPerDay) + ' سا</span>' +
-          '</div>' +
-          '<div class="dots-rect">' + dotsHtml + '</div>' +
-        '</div>';
+          '</div>';
+      } else {
+        stageIndex += 1;
+        const code = blk.code || String(stageIndex);
+        html +=
+          '<div class="v-node">' +
+            '<div class="big-orb ' + (isDone ? 'is-done' : '') + '">' +
+              '<span class="orb-num">' + code + '</span>' +
+              '<span class="orb-sub">' + count + 'ي</span>' +
+            '</div>' +
+            '<div class="v-stage-row">' +
+              '<div class="v-stage-meta">' +
+                '<h3>' + blk.label + '</h3>' +
+                '<p>' + blk.dates + ' — منجز: ' + doneInBlock + ' / ' + count + ' أيام</p>' +
+              '</div>' +
+              '<span class="v-badge">' + count + ' أيام • ' + hours + ' سا</span>' +
+            '</div>' +
+          '</div>';
+      }
     });
 
-    const exam = data.exam || { title: 'الامتحانات النهائية', dates: '17 – 19 جويلية 2027', note: 'امتحان نهاية التكوين ومناقشة المذكرة.' };
+    const exam = data.exam || {
+      title: 'الامتحانات النهائية ومناقشة المذكرة',
+      dates: '17 و 18 و 19 جويلية 2027',
+      note: 'ختام المسار.'
+    };
+
     html +=
-      '<div class="block-box kind-exam">' +
-        '<div class="block-top">' +
-          '<div>' +
-            '<h3 class="block-label">' + exam.title + '</h3>' +
-            '<span class="block-dates">' + exam.dates + '</span>' +
-          '</div>' +
-          '<span class="block-badge">الختام ★</span>' +
+      '<div class="v-node">' +
+        '<div class="big-orb is-exam">' +
+          '<span class="orb-num">★</span>' +
+          '<span class="orb-sub">3أ</span>' +
         '</div>' +
-        '<p class="exam-note">' + exam.note + '</p>' +
+        '<div class="v-stage-row is-exam">' +
+          '<div class="v-stage-meta">' +
+            '<h3>' + exam.title + '</h3>' +
+            '<p>' + exam.dates + ' — ' + exam.note + '</p>' +
+          '</div>' +
+          '<span class="v-badge">الختام</span>' +
+        '</div>' +
       '</div>';
 
-    grid.innerHTML = html;
+    container.innerHTML = html;
 
     const infoEl = document.getElementById('selected-day-info');
     if (activeDay && infoEl) {
-      infoEl.textContent = 'اليوم المحدد على المسار: ' + formatArDate(activeDay) + ' (5 ساعات تكوينية).';
+      infoEl.textContent = 'الموقع الحالي على المسبحة: ' + formatArDate(activeDay) + ' (5 ساعات تكوينية).';
     }
 
-    grid.querySelectorAll('.day-dot').forEach(function (btn) {
+    container.querySelectorAll('.sat-bead-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (infoEl) infoEl.textContent = 'التاريخ المحدد: ' + btn.dataset.label + ' — الحجم الساعي: 5 ساعات.';
+        if (infoEl) {
+          infoEl.textContent = 'التاريخ المحدد: ' + btn.dataset.label + ' — الحجم الساعي: 5 ساعات.';
+        }
       });
     });
   }
 
-  fetch('data/calendar.json')
-    .then(function (res) {
-      if (!res.ok) throw new Error('fallback');
-      return res.json();
-    })
-    .then(renderCalendar)
-    .catch(function () {
+  function init() {
+    if (typeof fetch !== 'function') {
       renderCalendar(FALLBACK_DATA);
-    });
-})();
+      return;
+    }
+
+    fetch('data/calendar.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('fallback');
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.blocks)) throw new Error('invalid-schema');
+        renderCalendar(

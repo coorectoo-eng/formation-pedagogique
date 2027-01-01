@@ -113,27 +113,28 @@
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .matrix-board {
+    /* المسبحة الزمنية العمودية */
+    .bead-board {
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       border: 1.5px solid var(--cal-border);
       border-top: 4px solid var(--cal-gold);
       border-radius: 20px;
-      padding: 24px 22px;
+      padding: 26px 24px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
     }
 
-    .matrix-head {
+    .bead-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
-    .matrix-title {
+    .bead-title {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--cal-forest);
     }
@@ -167,164 +168,223 @@
       box-shadow: 0 0 0 3px rgba(212, 167, 44, 0.35);
     }
 
-    .blocks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+    .vertical-track {
+      position: relative;
+      padding-right: 68px;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
-    .block-box {
+    .vertical-track::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      right: 31px;
+      width: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+
+    .vertical-track-fill {
+      position: absolute;
+      top: 28px;
+      right: 31px;
+      width: 6px;
+      height: 0%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--cal-done) 0%, var(--cal-gold) 100%);
+      z-index: 2;
+      transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .v-node {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 26px;
+    }
+
+    .v-node:last-child {
+      margin-bottom: 0;
+    }
+
+    /* دائرة كبيرة للمرحلة */
+    .v-stage-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
       background: #ffffff;
       border: 1.5px solid var(--cal-border);
+      border-right: 5px solid var(--cal-navy);
       border-radius: 16px;
-      padding: 16px 18px;
-      position: relative;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 14px 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
     }
 
-    .block-box:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    .v-stage-row.is-exam {
+      border-right-color: var(--cal-crimson);
+      background: linear-gradient(135deg, #fdf2f3 0%, #ffffff 70%);
     }
 
-    .block-box.kind-stage {
-      border-top: 5px solid var(--cal-navy);
-      background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 42%);
-    }
-
-    .block-box.kind-saturday {
-      border-top: 5px solid var(--cal-gold);
-      background: linear-gradient(180deg, var(--cal-gold-soft) 0%, #ffffff 45%);
-    }
-
-    .block-box.kind-exam {
-      border-top: 5px solid var(--cal-crimson);
-      background: linear-gradient(180deg, #fdf2f3 0%, #ffffff 48%);
-    }
-
-    .block-top {
+    .big-orb {
+      position: absolute;
+      right: -68px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--cal-navy);
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--cal-navy), 0 8px 18px rgba(22, 50, 79, 0.25);
+      font-weight: 900;
+      line-height: 1.1;
+      flex-shrink: 0;
     }
 
-    .block-label {
-      margin: 0;
-      font-size: 1rem;
+    .big-orb.is-done {
+      background: var(--cal-done);
+      box-shadow: 0 0 0 2px var(--cal-done), 0 8px 18px rgba(31, 122, 86, 0.25);
+    }
+
+    .big-orb.is-exam {
+      background: var(--cal-crimson);
+      box-shadow: 0 0 0 2px var(--cal-crimson), 0 8px 18px rgba(143, 29, 36, 0.28);
+    }
+
+    .big-orb .orb-num { font-size: 1.25rem; }
+    .big-orb .orb-sub { font-size: 0.62rem; opacity: 0.92; }
+
+    .v-stage-meta h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
       font-weight: 900;
       color: var(--cal-ink);
     }
 
-    .block-dates {
-      display: block;
-      font-size: 0.8rem;
+    .v-stage-meta p {
+      margin: 0;
+      font-size: 0.86rem;
       color: var(--cal-muted);
       font-weight: 700;
-      margin-top: 2px;
     }
 
-    .block-badge {
-      font-size: 0.76rem;
+    .v-badge {
+      margin-right: auto;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: #e2e8f0;
-      color: var(--cal-ink);
+      background: #e0ecff;
+      color: var(--cal-navy);
       white-space: nowrap;
     }
 
-    .block-box.kind-stage .block-badge { background: #dbeafe; color: var(--cal-navy); }
-    .block-box.kind-saturday .block-badge { background: #fef0c7; color: #7c5f0c; }
-    .block-box.kind-exam .block-badge { background: #fee2e2; color: var(--cal-crimson); }
+    .v-stage-row.is-exam .v-badge {
+      background: #fee2e2;
+      color: var(--cal-crimson);
+    }
 
-    /* المستطيل الذي يضم الدوائر الصغيرة */
-    .dots-rect {
+    /* دوائر صغيرة متتالية لكل سبت */
+    .v-sat-group {
+      background: linear-gradient(180deg, var(--cal-gold-soft) 0%, #ffffff 100%);
+      border: 1.5px dashed #d4a72c;
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .v-sat-head {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 12px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-    }
-
-    .day-dot-wrap {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-    }
-
-    .day-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
       font-weight: 800;
-      background: #e2e8f0;
-      color: #475569;
-      border: 2px solid #cbd5e1;
-      transition: transform 0.2s ease;
+      color: #6b4e07;
     }
 
-    .day-dot.is-done {
+    .sat-beads-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sat-bead-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease;
+    }
+
+    .sat-bead-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .sat-bead-btn.is-done {
       background: var(--cal-done);
       border-color: #14533a;
       color: #ffffff;
     }
 
-    /* الدائرة التي تبرق فوق اليوم المناسب فقط */
-    .day-dot.is-today {
+    .sat-bead-btn.is-today {
       background: #f7d86b;
-      border-color: #9a6b00;
+      border-color: #8f6200;
       color: #102a21;
-      transform: scale(1.18);
-      box-shadow: 0 0 0 4px rgba(247, 216, 107, 0.45), 0 0 16px rgba(212, 167, 44, 0.95);
-      z-index: 3;
+      transform: scale(1.22);
+      box-shadow: 0 0 0 5px rgba(247, 216, 107, 0.45), 0 0 18px rgba(212, 167, 44, 0.95);
+      z-index: 4;
     }
 
-    .day-dot.is-today::before {
-      content: "";
+    .sat-bead-btn.is-today::after {
+      content: "أنت هنا";
       position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 2px solid var(--cal-gold);
-      animation: dotSparkle 1.5s infinite;
-    }
-
-    @keyframes dotSparkle {
-      0% { transform: scale(0.75); opacity: 1; }
-      100% { transform: scale(1.65); opacity: 0; }
-    }
-
-    .exam-note {
-      font-size: 0.88rem;
-      color: #475569;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.65;
+      top: -28px;
+      right: 50%;
+      transform: translateX(50%);
+      background: var(--cal-forest);
+      color: #f7d86b;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
 
     .selected-day-info {
-      margin-top: 18px;
-      padding: 12px 16px;
+      margin-top: 22px;
+      padding: 13px 16px;
       border-radius: 12px;
       background: var(--cal-gold-soft);
       border: 1px solid #ebd284;
       color: #5c4507;
       font-size: 0.9rem;
       font-weight: 700;
+      text-align: center;
     }
 
     @media (max-width: 820px) {
       .kpi-top-row { grid-template-columns: 1fr; }
       .hours-strip { grid-template-columns: 1fr; }
+      .v-stage-row { flex-direction: column; align-items: flex-start; }
+      .v-badge { margin-right: 0; }
     }
   </style>
 </head>
@@ -360,7 +420,7 @@
 
   <section class="page-hero">
     <h1>الرزنامة الزمنية للتكوين النظري</h1>
-    <p>مربعات الأيام والدوائر الصغيرة مع مؤشر اليوم الحالي (51 يوماً = 255 ساعة)</p>
+    <p>مسبحة زمنية عمودية: دائرة كبيرة لكل مرحلة ودوائر صغيرة لكل سبت (255 ساعة)</p>
   </section>
 
   <div class="page-wrap">
@@ -396,9 +456,9 @@
         </div>
       </div>
 
-      <div class="matrix-board">
-        <div class="matrix-head">
-          <h2 class="matrix-title">مربعات المراحل وأيام السبت (كل دائرة = يوم تكويني / 5 ساعات)</h2>
+      <div class="bead-board">
+        <div class="bead-header">
+          <h2 class="bead-title">المسار العمودي للتكوين النظري</h2>
           <div class="legend-row">
             <span class="legend-item"><span class="legend-dot done"></span>منقضٍ</span>
             <span class="legend-item"><span class="legend-dot today"></span>اليوم المناسب</span>
@@ -406,10 +466,13 @@
           </div>
         </div>
 
-        <div id="blocks-grid" class="blocks-grid"></div>
+        <div class="vertical-track">
+          <div id="vertical-track-fill" class="vertical-track-fill"></div>
+          <div id="vertical-nodes"></div>
+        </div>
 
         <div id="selected-day-info" class="selected-day-info">
-          مرّر المؤشر أو اضغط على أي دائرة صغيرة لمعرفة تاريخ اليوم التكويني.
+          انقر على أي دائرة صغيرة لعرض تاريخ يوم السبت المحدد.
         </div>
       </div>
     </div>
