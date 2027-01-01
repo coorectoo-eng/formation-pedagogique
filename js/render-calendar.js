@@ -119,7 +119,9 @@
         const isPast = dt < today;
         const isToday = activeDay && sameDay(dt, activeDay);
         const rowCls = 'day-row' + (isToday ? ' is-today' : (isPast ? ' is-done' : ''));
-        const spark = isToday ? '<span class="spark-dot" title="اليوم الموافق"></span>' : '';
+        const centerHtml = isToday
+          ? '<span class="spark-dot" title="اليوم الموافق"></span>'
+          : '<span class="dash-sign"></span>';
         const here = isToday ? '<span class="here-badge">أنت هنا</span>' : '';
         const stateLbl = isPast ? 'منقضٍ' : (isToday ? 'اليوم' : 'مرتقب');
 
@@ -130,8 +132,7 @@
               '<span>' + stateLbl + '</span>' +
             '</div>' +
             '<div class="col-center">' +
-              spark +
-              '<span class="dash-sign"></span>' +
+              centerHtml +
             '</div>' +
             '<div class="col-left">' +
               '<span>' + (idx + 1) + '. ' + formatDateShort(dt) + '</span>' +
