@@ -17,12 +17,13 @@
       --cal-border: #dbe3ec;
     }
 
+    /* لوحة النسبة والساعات */
     .kpi-hero-panel {
       background: linear-gradient(135deg, var(--cal-forest) 0%, var(--cal-forest-2) 100%);
       color: #ffffff;
       border-radius: 18px;
       padding: 24px 26px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       border: 1.5px solid rgba(201, 162, 39, 0.55);
       box-shadow: 0 16px 36px rgba(20, 54, 40, 0.22);
     }
@@ -111,98 +112,167 @@
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .kpi-footer-note {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: #e2e8f0;
+    /* الخط الأفقي الكامل في نظرة واحدة (من اليمين إلى اليسار) */
+    .overview-timeline-card {
+      background: #ffffff;
+      border: 1.5px solid var(--cal-border);
+      border-top: 4px solid var(--cal-gold);
+      border-radius: 18px;
+      padding: 24px 22px 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
-    .stage-pill-light {
-      background: rgba(201, 162, 39, 0.22);
-      border: 1px solid rgba(243, 211, 107, 0.6);
-      color: #fffbeb;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 700;
+    .overview-title {
+      margin: 0 0 22px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--cal-forest);
+      text-align: center;
     }
 
-    .v-spine {
+    .h-rail-wrap {
       position: relative;
-      padding-right: 44px;
-      margin-top: 8px;
+      padding: 18px 8px 8px;
     }
 
-    .v-spine::before {
+    .h-rail-line {
+      position: absolute;
+      top: 41px;
+      right: 6%;
+      left: 6%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .h-rail-progress {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cal-forest) 0%, var(--cal-gold) 100%);
+      border-radius: 999px;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* الدائرة الحالية المتوهجة (تبرق) */
+    .today-glow-dot {
+      position: absolute;
+      top: 50%;
+      right: 0%;
+      transform: translate(50%, -50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f3d36b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 5px rgba(201, 162, 39, 0.35), 0 0 16px rgba(243, 211, 107, 0.95);
+      z-index: 4;
+      transition: right 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .today-glow-dot::after {
       content: "";
       position: absolute;
-      top: 16px;
-      bottom: 24px;
-      right: 16px;
-      width: 4px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--cal-forest-2) 0%, var(--cal-gold) 82%, var(--cal-crimson) 100%);
+      inset: -9px;
+      border-radius: 50%;
+      border: 2.5px solid #c9a227;
+      animation: pulseGlow 1.7s infinite;
     }
 
-    .spine-node {
+    @keyframes pulseGlow {
+      0% { transform: scale(0.75); opacity: 1; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .h-stages-row {
       position: relative;
-      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      z-index: 2;
     }
 
-    .spine-dot {
-      position: absolute;
-      right: -44px;
-      top: 18px;
-      width: 36px;
-      height: 36px;
+    .h-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .h-stage-circle {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 0.9rem;
+      font-size: 0.98rem;
       background: #ffffff;
-      border: 3px solid var(--cal-forest-2);
+      border: 3.5px solid var(--cal-forest-2);
       color: var(--cal-forest);
-      z-index: 2;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      margin-bottom: 12px;
     }
 
-    .spine-node.is-block .spine-dot {
+    .h-stage.is-cycle .h-stage-circle {
       background: var(--cal-forest);
       color: #ffffff;
       border-color: var(--cal-gold);
     }
 
-    .spine-node.is-exam .spine-dot {
-      width: 42px;
-      height: 42px;
-      right: -47px;
+    .h-stage.is-gap .h-stage-circle {
+      width: 40px;
+      height: 40px;
+      margin-top: 4px;
+      margin-bottom: 16px;
+      background: var(--cal-gold-soft);
+      border: 3px dashed var(--cal-gold);
+      color: #7c5f0c;
+      font-size: 0.85rem;
+    }
+
+    .h-stage.is-exam .h-stage-circle {
       background: var(--cal-crimson);
       color: #ffffff;
       border-color: #f3d36b;
     }
 
-    .block-card {
-      background: linear-gradient(120deg, #f3f9f5 0%, #ffffff 100%);
-      border: 1.5px solid #b7d4c4;
-      border-right: 6px solid var(--cal-forest-2);
-      border-radius: 15px;
-      padding: 16px 20px;
+    .h-stage-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cal-ink);
+      line-height: 1.35;
+      margin-bottom: 3px;
     }
 
-    .block-card h3 {
-      margin: 6px 0 4px;
-      color: var(--cal-forest);
-      font-size: 1.12rem;
-    }
-
-    .block-card p {
-      margin: 0;
+    .h-stage-dates {
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--cal-muted);
-      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .h-stage-hours {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--cal-forest);
+    }
+
+    /* الترتيبات في الأسفل (منقضٍ / مرتقب) */
+    .details-section-title {
+      margin: 6px 0 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--cal-forest);
     }
 
     .month-sat-card {
@@ -211,6 +281,7 @@
       border-top: 4px solid var(--cal-gold);
       border-radius: 16px;
       padding: 16px 18px;
+      margin-bottom: 16px;
     }
 
     .month-sat-head {
@@ -226,13 +297,13 @@
 
     .month-sat-title {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--cal-forest);
     }
 
     .month-sat-hours {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--cal-gold-soft);
       color: #7c5f0c;
@@ -256,7 +327,6 @@
       border: 1.5px solid #e2e8f0;
       background: #f8fafc;
       text-align: right;
-      font-family: inherit;
     }
 
     .sat-chip.is-past {
@@ -297,43 +367,15 @@
       color: var(--cal-muted);
     }
 
-    .exam-final-card {
-      background: linear-gradient(135deg, var(--cal-crimson) 0%, #5c1015 100%);
-      color: #ffffff;
-      border: 2px solid #f3d36b;
-      border-radius: 18px;
-      padding: 22px 24px;
-    }
-
-    .exam-final-card h3 {
-      margin: 6px 0 6px;
-      font-size: 1.28rem;
-      color: #fffbeb;
-    }
-
-    .exam-final-card p {
-      margin: 0;
-      color: #fde8ea;
-    }
-
-    .tag-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .exam-final-card .tag-pill {
-      background: #f3d36b;
-      color: #4a0b0f;
-    }
-
     @media (max-width: 820px) {
       .kpi-top-row { grid-template-columns: 1fr; }
       .hours-strip { grid-template-columns: 1fr; }
+      .h-stages-row { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
+      .h-rail-line { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .h-stages-row { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -369,11 +411,12 @@
 
   <section class="page-hero">
     <h1>الرزنامة الزمنية للتكوين النظري</h1>
-    <p>مضبوطة وفق الرزنامة الرسمية (51 يوماً = 255 ساعة)</p>
+    <p>متابعة شاملة للدورات الثلاث وما بين الدورتين حتى الامتحانات النهائية (255 ساعة)</p>
   </section>
 
   <div class="page-wrap">
     <div class="content-card">
+      <!-- لوحة النسبة والساعات (بدون السطرين المطلوب حذفهما) -->
       <div class="kpi-hero-panel">
         <div class="kpi-top-row">
           <div class="percent-ring-card">
@@ -403,13 +446,60 @@
             </div>
           </div>
         </div>
-        <div class="kpi-footer-note">
-          <span id="current-stage-text" class="stage-pill-light">المرحلة الحالية: جاري التحديد...</span>
-          <span>الاحتساب يستثني يوم الجمعة ويعتمد أيام السبت المقررة فقط.</span>
+      </div>
+
+      <!-- الخط الأفقي الكامل في نظرة واحدة -->
+      <div class="overview-timeline-card">
+        <h2 class="overview-title">المسار الكامل للتكوين (من اليمين إلى اليسار)</h2>
+        <div class="h-rail-wrap">
+          <div class="h-rail-line">
+            <div id="h-rail-progress" class="h-rail-progress"></div>
+            <div id="today-glow-dot" class="today-glow-dot" title="موقع اليوم الحالي"></div>
+          </div>
+          <div class="h-stages-row">
+            <div class="h-stage is-cycle">
+              <div class="h-stage-circle">1</div>
+              <div class="h-stage-label">المرحلة 1</div>
+              <div class="h-stage-dates">19 – 31 ديسمبر 2026</div>
+              <span class="h-stage-hours">12 يوماً • 60 سا</span>
+            </div>
+            <div class="h-stage is-gap">
+              <div class="h-stage-circle">س</div>
+              <div class="h-stage-label">بين الدورتين 1</div>
+              <div class="h-stage-dates">02 جانفي – 06 مارس 2027</div>
+              <span class="h-stage-hours">10 سبت • 50 سا</span>
+            </div>
+            <div class="h-stage is-cycle">
+              <div class="h-stage-circle">2</div>
+              <div class="h-stage-label">المرحلة 2</div>
+              <div class="h-stage-dates">20 مارس – 01 أفريل 2027</div>
+              <span class="h-stage-hours">11 يوماً • 55 سا</span>
+            </div>
+            <div class="h-stage is-gap">
+              <div class="h-stage-circle">س</div>
+              <div class="h-stage-label">بين الدورتين 2</div>
+              <div class="h-stage-dates">10 أفريل – 22 ماي 2027</div>
+              <span class="h-stage-hours">7 سبت • 35 سا</span>
+            </div>
+            <div class="h-stage is-cycle">
+              <div class="h-stage-circle">3</div>
+              <div class="h-stage-label">المرحلة 3</div>
+              <div class="h-stage-dates">03 – 15 جويلية 2027</div>
+              <span class="h-stage-hours">11 يوماً • 55 سا</span>
+            </div>
+            <div class="h-stage is-exam">
+              <div class="h-stage-circle">★</div>
+              <div class="h-stage-label">الامتحانات</div>
+              <div class="h-stage-dates">17 – 19 جويلية 2027</div>
+              <span class="h-stage-hours">الختام والمناقشة</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div id="v-spine" class="v-spine"></div>
+      <!-- الترتيبات في الأسفل (أيام السبت: منقضٍ / مرتقب) -->
+      <h2 class="details-section-title">تفاصيل أيام السبت (بين الدورتين)</h2>
+      <div id="sat-details-container"></div>
     </div>
   </div>
 
@@ -428,49 +518,32 @@
         'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
       ];
 
-      function d(y, m, day) {
-        return new Date(y, m - 1, day);
-      }
-
+      function d(y, m, day) { return new Date(y, m - 1, day); }
       function formatFullDate(date) {
-        const day = String(date.getDate()).padStart(2, '0');
-        return 'السبت ' + day + ' ' + monthsAr[date.getMonth()] + ' ' + date.getFullYear();
+        return 'السبت ' + String(date.getDate()).padStart(2, '0') + ' ' + monthsAr[date.getMonth()] + ' ' + date.getFullYear();
       }
-
       function expandRangeNoFriday(start, end) {
         const list = [];
         for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-          if (cur.getDay() !== 5) {
-            list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-          }
+          if (cur.getDay() !== 5) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
         }
         return list;
       }
-
       function expandSaturdaysOnly(start, end) {
         const list = [];
         for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-          if (cur.getDay() === 6) {
-            list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-          }
+          if (cur.getDay() === 6) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
         }
         return list;
       }
 
-      const winterDays = expandRangeNoFriday(d(2026, 12, 19), d(2026, 12, 31)); // 12
-      const satBlock1  = expandSaturdaysOnly(d(2027, 1, 2), d(2027, 3, 6));     // 10
-      const springDays = expandRangeNoFriday(d(2027, 3, 20), d(2027, 4, 1));    // 11
-      const satBlock2  = expandSaturdaysOnly(d(2027, 4, 10), d(2027, 5, 22));   // 7
-      const summerDays = expandRangeNoFriday(d(2027, 7, 3), d(2027, 7, 15));    // 11
+      const winterDays = expandRangeNoFriday(d(2026, 12, 19), d(2026, 12, 31));
+      const satBlock1  = expandSaturdaysOnly(d(2027, 1, 2), d(2027, 3, 6));
+      const springDays = expandRangeNoFriday(d(2027, 3, 20), d(2027, 4, 1));
+      const satBlock2  = expandSaturdaysOnly(d(2027, 4, 10), d(2027, 5, 22));
+      const summerDays = expandRangeNoFriday(d(2027, 7, 3), d(2027, 7, 15));
 
-      const allTrainingDays = [
-        ...winterDays,
-        ...satBlock1,
-        ...springDays,
-        ...satBlock2,
-        ...summerDays
-      ];
-
+      const allTrainingDays = [...winterDays, ...satBlock1, ...springDays, ...satBlock2, ...summerDays];
       const totalDays = allTrainingDays.length; // 51
       const totalHours = totalDays * HOURS_PER_DAY; // 255
 
@@ -488,55 +561,27 @@
       document.getElementById('hours-rem').textContent = remHours + ' سا';
       document.getElementById('days-done-sub').textContent = doneDays + ' يوم × 5 سا';
       document.getElementById('days-rem-sub').textContent = remDays + ' يوم متبقٍ';
+
       setTimeout(function () {
         document.getElementById('master-progress-fill').style.width = pct + '%';
-      }, 100);
+        document.getElementById('h-rail-progress').style.width = pct + '%';
+        document.getElementById('today-glow-dot').style.right = pct + '%';
+      }, 120);
 
-      let stageText = 'عطلة الشتاء (19 – 31 ديسمبر 2026)';
-      if (today >= d(2027, 7, 17)) {
-        stageText = 'امتحان نهاية التكوين ومناقشة المذكرة';
-      } else if (today >= d(2027, 7, 3)) {
-        stageText = 'فترة كل الأيام (03 – 15 جويلية 2027)';
-      } else if (today >= d(2027, 4, 10)) {
-        stageText = 'أيام السبت فقط (10 أفريل – 22 ماي 2027)';
-      } else if (today >= d(2027, 3, 20)) {
-        stageText = 'عطلة الربيع (20 مارس – 01 أفريل 2027)';
-      } else if (today >= d(2027, 1, 2)) {
-        stageText = 'أيام السبت فقط (02 جانفي – 06 مارس 2027)';
-      }
-      document.getElementById('current-stage-text').textContent = 'المرحلة الحالية: ' + stageText;
-
-      const spine = document.getElementById('v-spine');
-
-      function addBlock(num, period, title, count) {
-        const node = document.createElement('div');
-        node.className = 'spine-node is-block';
-        node.innerHTML =
-          '<div class="spine-dot">' + num + '</div>' +
-          '<div class="block-card">' +
-            '<span class="tag-pill">' + period + '</span>' +
-            '<h3>' + title + '</h3>' +
-            '<p>' + count + ' يوماً تكوينياً (' + (count * HOURS_PER_DAY) + ' ساعة) — باستثناء يوم الجمعة.</p>' +
-          '</div>';
-        spine.appendChild(node);
-      }
-
-      function addSatMonths(datesList, titlePrefix) {
+      const container = document.getElementById('sat-details-container');
+      function renderSatMonths(datesList, titlePrefix) {
         const groups = new Map();
         datesList.forEach(function (dt) {
           const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
           if (!groups.has(key)) {
-            groups.set(key, {
-              label: monthsAr[dt.getMonth()] + ' ' + dt.getFullYear(),
-              items: []
-            });
+            groups.set(key, { label: monthsAr[dt.getMonth()] + ' ' + dt.getFullYear(), items: [] });
           }
           groups.get(key).items.push(dt);
         });
 
         groups.forEach(function (grp) {
-          const node = document.createElement('div');
-          node.className = 'spine-node is-month';
+          const card = document.createElement('div');
+          card.className = 'month-sat-card';
           const chips = grp.items.map(function (dt, idx) {
             const past = dt <= today;
             return (
@@ -550,35 +595,18 @@
             );
           }).join('');
 
-          node.innerHTML =
-            '<div class="spine-dot">س</div>' +
-            '<div class="month-sat-card">' +
-              '<div class="month-sat-head">' +
-                '<h3 class="month-sat-title">' + titlePrefix + ' — ' + grp.label + '</h3>' +
-                '<span class="month-sat-hours">' + grp.items.length + ' سبت • ' + (grp.items.length * HOURS_PER_DAY) + ' سا</span>' +
-              '</div>' +
-              '<div class="sat-chips-grid">' + chips + '</div>' +
-            '</div>';
-          spine.appendChild(node);
+          card.innerHTML =
+            '<div class="month-sat-head">' +
+              '<h3 class="month-sat-title">' + titlePrefix + ' — ' + grp.label + '</h3>' +
+              '<span class="month-sat-hours">' + grp.items.length + ' سبت • ' + (grp.items.length * HOURS_PER_DAY) + ' سا</span>' +
+            '</div>' +
+            '<div class="sat-chips-grid">' + chips + '</div>';
+          container.appendChild(card);
         });
       }
 
-      addBlock(1, '19 – 31 ديسمبر 2026', 'عطلة الشتاء (كل الأيام ما عدا الجمعة)', winterDays.length);
-      addSatMonths(satBlock1, 'أيام السبت فقط (02 جانفي – 06 مارس 2027)');
-      addBlock(2, '20 مارس – 01 أفريل 2027', 'عطلة الربيع (كل الأيام ما عدا الجمعة)', springDays.length);
-      addSatMonths(satBlock2, 'أيام السبت فقط (10 أفريل – 22 ماي 2027)');
-      addBlock(3, '03 – 15 جويلية 2027', 'فترة كل الأيام (ما عدا الجمعة)', summerDays.length);
-
-      const examNode = document.createElement('div');
-      examNode.className = 'spine-node is-exam';
-      examNode.innerHTML =
-        '<div class="spine-dot">★</div>' +
-        '<div class="exam-final-card">' +
-          '<span class="tag-pill">17 و 18 و 19 جويلية 2027</span>' +
-          '<h3>امتحان نهاية التكوين ومناقشة مذكرة نهاية التكوين</h3>' +
-          '<p>ختام المسار بعد استكمال 51 يوماً تكوينياً (255 ساعة).</p>' +
-        '</div>';
-      spine.appendChild(examNode);
+      renderSatMonths(satBlock1, 'بين الدورتين 1');
+      renderSatMonths(satBlock2, 'بين الدورتين 2');
     })();
   </script>
 </body>
