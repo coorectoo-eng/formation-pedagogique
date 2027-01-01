@@ -10,14 +10,12 @@
       --cal-forest: #143628;
       --cal-forest-2: #1f513c;
       --cal-gold: #c9a227;
-      --cal-gold-soft: #fdf7e6;
       --cal-crimson: #8f1d24;
       --cal-ink: #0f172a;
       --cal-muted: #475569;
       --cal-border: #dbe3ec;
     }
 
-    /* لوحة النسبة والساعات */
     .kpi-hero-panel {
       background: linear-gradient(135deg, var(--cal-forest) 0%, var(--cal-forest-2) 100%);
       color: #ffffff;
@@ -112,14 +110,12 @@
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* الخط الأفقي الكامل في نظرة واحدة (من اليمين إلى اليسار) */
     .overview-timeline-card {
       background: #ffffff;
       border: 1.5px solid var(--cal-border);
       border-top: 4px solid var(--cal-gold);
       border-radius: 18px;
       padding: 24px 22px 26px;
-      margin-bottom: 26px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
@@ -138,9 +134,9 @@
 
     .h-rail-line {
       position: absolute;
-      top: 41px;
-      right: 6%;
-      left: 6%;
+      top: 42px;
+      right: 10%;
+      left: 10%;
       height: 6px;
       background: #e2e8f0;
       border-radius: 999px;
@@ -158,7 +154,6 @@
       transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* الدائرة الحالية المتوهجة (تبرق) */
     .today-glow-dot {
       position: absolute;
       top: 50%;
@@ -191,8 +186,8 @@
     .h-stages-row {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
       z-index: 2;
     }
 
@@ -204,36 +199,19 @@
     }
 
     .h-stage-circle {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 0.98rem;
-      background: #ffffff;
-      border: 3.5px solid var(--cal-forest-2);
-      color: var(--cal-forest);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-      margin-bottom: 12px;
-    }
-
-    .h-stage.is-cycle .h-stage-circle {
+      font-size: 1rem;
       background: var(--cal-forest);
       color: #ffffff;
-      border-color: var(--cal-gold);
-    }
-
-    .h-stage.is-gap .h-stage-circle {
-      width: 40px;
-      height: 40px;
-      margin-top: 4px;
-      margin-bottom: 16px;
-      background: var(--cal-gold-soft);
-      border: 3px dashed var(--cal-gold);
-      color: #7c5f0c;
-      font-size: 0.85rem;
+      border: 3.5px solid var(--cal-gold);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      margin-bottom: 12px;
     }
 
     .h-stage.is-exam .h-stage-circle {
@@ -243,139 +221,33 @@
     }
 
     .h-stage-label {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--cal-ink);
-      line-height: 1.35;
       margin-bottom: 3px;
     }
 
     .h-stage-dates {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--cal-muted);
-      line-height: 1.35;
     }
 
     .h-stage-hours {
-      margin-top: 5px;
-      font-size: 0.72rem;
+      margin-top: 6px;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: #f1f5f9;
       color: var(--cal-forest);
     }
 
-    /* الترتيبات في الأسفل (منقضٍ / مرتقب) */
-    .details-section-title {
-      margin: 6px 0 14px;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--cal-forest);
-    }
-
-    .month-sat-card {
-      background: #ffffff;
-      border: 1.5px solid var(--cal-border);
-      border-top: 4px solid var(--cal-gold);
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-    }
-
-    .month-sat-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-
-    .month-sat-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--cal-forest);
-    }
-
-    .month-sat-hours {
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--cal-gold-soft);
-      color: #7c5f0c;
-      border: 1px solid #ebd284;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .sat-chips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 10px;
-    }
-
-    .sat-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      text-align: right;
-    }
-
-    .sat-chip.is-past {
-      background: #f2f9f5;
-      border-color: #b7d4c4;
-    }
-
-    .sat-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 900;
-      background: #ffffff;
-      border: 2px solid var(--cal-gold);
-      color: #7c5f0c;
-    }
-
-    .sat-chip.is-past .sat-circle {
-      background: var(--cal-forest-2);
-      border-color: var(--cal-forest-2);
-      color: #ffffff;
-    }
-
-    .sat-date-text {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--cal-ink);
-    }
-
-    .sat-sub-text {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--cal-muted);
-    }
-
     @media (max-width: 820px) {
       .kpi-top-row { grid-template-columns: 1fr; }
       .hours-strip { grid-template-columns: 1fr; }
-      .h-stages-row { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
+      .h-stages-row { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
       .h-rail-line { display: none; }
-    }
-
-    @media (max-width: 520px) {
-      .h-stages-row { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -411,12 +283,11 @@
 
   <section class="page-hero">
     <h1>الرزنامة الزمنية للتكوين النظري</h1>
-    <p>متابعة شاملة للدورات الثلاث وما بين الدورتين حتى الامتحانات النهائية (255 ساعة)</p>
+    <p>متابعة شاملة للمراحل الثلاث حتى الامتحانات النهائية (255 ساعة)</p>
   </section>
 
   <div class="page-wrap">
     <div class="content-card">
-      <!-- لوحة النسبة والساعات (بدون السطرين المطلوب حذفهما) -->
       <div class="kpi-hero-panel">
         <div class="kpi-top-row">
           <div class="percent-ring-card">
@@ -437,8 +308,8 @@
               </div>
               <div class="hour-box">
                 <span class="h-lbl">الحجم الإجمالي</span>
-                <span class="h-val">255 سا</span>
-                <span class="h-sub">51 يوماً × 5 ساعات</span>
+                <span id="hours-total" class="h-val">255 سا</span>
+                <span id="days-total-sub" class="h-sub">51 يوماً × 5 ساعات</span>
               </div>
             </div>
             <div class="master-progress-track">
@@ -448,7 +319,6 @@
         </div>
       </div>
 
-      <!-- الخط الأفقي الكامل في نظرة واحدة -->
       <div class="overview-timeline-card">
         <h2 class="overview-title">المسار الكامل للتكوين (من اليمين إلى اليسار)</h2>
         <div class="h-rail-wrap">
@@ -456,50 +326,9 @@
             <div id="h-rail-progress" class="h-rail-progress"></div>
             <div id="today-glow-dot" class="today-glow-dot" title="موقع اليوم الحالي"></div>
           </div>
-          <div class="h-stages-row">
-            <div class="h-stage is-cycle">
-              <div class="h-stage-circle">1</div>
-              <div class="h-stage-label">المرحلة 1</div>
-              <div class="h-stage-dates">19 – 31 ديسمبر 2026</div>
-              <span class="h-stage-hours">12 يوماً • 60 سا</span>
-            </div>
-            <div class="h-stage is-gap">
-              <div class="h-stage-circle">س</div>
-              <div class="h-stage-label">بين الدورتين 1</div>
-              <div class="h-stage-dates">02 جانفي – 06 مارس 2027</div>
-              <span class="h-stage-hours">10 سبت • 50 سا</span>
-            </div>
-            <div class="h-stage is-cycle">
-              <div class="h-stage-circle">2</div>
-              <div class="h-stage-label">المرحلة 2</div>
-              <div class="h-stage-dates">20 مارس – 01 أفريل 2027</div>
-              <span class="h-stage-hours">11 يوماً • 55 سا</span>
-            </div>
-            <div class="h-stage is-gap">
-              <div class="h-stage-circle">س</div>
-              <div class="h-stage-label">بين الدورتين 2</div>
-              <div class="h-stage-dates">10 أفريل – 22 ماي 2027</div>
-              <span class="h-stage-hours">7 سبت • 35 سا</span>
-            </div>
-            <div class="h-stage is-cycle">
-              <div class="h-stage-circle">3</div>
-              <div class="h-stage-label">المرحلة 3</div>
-              <div class="h-stage-dates">03 – 15 جويلية 2027</div>
-              <span class="h-stage-hours">11 يوماً • 55 سا</span>
-            </div>
-            <div class="h-stage is-exam">
-              <div class="h-stage-circle">★</div>
-              <div class="h-stage-label">الامتحانات</div>
-              <div class="h-stage-dates">17 – 19 جويلية 2027</div>
-              <span class="h-stage-hours">الختام والمناقشة</span>
-            </div>
-          </div>
+          <div id="h-stages-row" class="h-stages-row"></div>
         </div>
       </div>
-
-      <!-- الترتيبات في الأسفل (أيام السبت: منقضٍ / مرتقب) -->
-      <h2 class="details-section-title">تفاصيل أيام السبت (بين الدورتين)</h2>
-      <div id="sat-details-container"></div>
     </div>
   </div>
 
@@ -510,104 +339,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const HOURS_PER_DAY = 5;
-      const monthsAr = [
-        'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
-        'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-      ];
-
-      function d(y, m, day) { return new Date(y, m - 1, day); }
-      function formatFullDate(date) {
-        return 'السبت ' + String(date.getDate()).padStart(2, '0') + ' ' + monthsAr[date.getMonth()] + ' ' + date.getFullYear();
-      }
-      function expandRangeNoFriday(start, end) {
-        const list = [];
-        for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-          if (cur.getDay() !== 5) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-        }
-        return list;
-      }
-      function expandSaturdaysOnly(start, end) {
-        const list = [];
-        for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-          if (cur.getDay() === 6) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-        }
-        return list;
-      }
-
-      const winterDays = expandRangeNoFriday(d(2026, 12, 19), d(2026, 12, 31));
-      const satBlock1  = expandSaturdaysOnly(d(2027, 1, 2), d(2027, 3, 6));
-      const springDays = expandRangeNoFriday(d(2027, 3, 20), d(2027, 4, 1));
-      const satBlock2  = expandSaturdaysOnly(d(2027, 4, 10), d(2027, 5, 22));
-      const summerDays = expandRangeNoFriday(d(2027, 7, 3), d(2027, 7, 15));
-
-      const allTrainingDays = [...winterDays, ...satBlock1, ...springDays, ...satBlock2, ...summerDays];
-      const totalDays = allTrainingDays.length; // 51
-      const totalHours = totalDays * HOURS_PER_DAY; // 255
-
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const doneDays = allTrainingDays.filter(function (dt) { return dt <= today; }).length;
-      const remDays = totalDays - doneDays;
-      const doneHours = doneDays * HOURS_PER_DAY;
-      const remHours = remDays * HOURS_PER_DAY;
-      const pct = Math.round((doneHours / totalHours) * 100);
-
-      document.getElementById('pct-value').textContent = pct + '%';
-      document.getElementById('hours-done').textContent = doneHours + ' سا';
-      document.getElementById('hours-rem').textContent = remHours + ' سا';
-      document.getElementById('days-done-sub').textContent = doneDays + ' يوم × 5 سا';
-      document.getElementById('days-rem-sub').textContent = remDays + ' يوم متبقٍ';
-
-      setTimeout(function () {
-        document.getElementById('master-progress-fill').style.width = pct + '%';
-        document.getElementById('h-rail-progress').style.width = pct + '%';
-        document.getElementById('today-glow-dot').style.right = pct + '%';
-      }, 120);
-
-      const container = document.getElementById('sat-details-container');
-      function renderSatMonths(datesList, titlePrefix) {
-        const groups = new Map();
-        datesList.forEach(function (dt) {
-          const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
-          if (!groups.has(key)) {
-            groups.set(key, { label: monthsAr[dt.getMonth()] + ' ' + dt.getFullYear(), items: [] });
-          }
-          groups.get(key).items.push(dt);
-        });
-
-        groups.forEach(function (grp) {
-          const card = document.createElement('div');
-          card.className = 'month-sat-card';
-          const chips = grp.items.map(function (dt, idx) {
-            const past = dt <= today;
-            return (
-              '<div class="sat-chip ' + (past ? 'is-past' : '') + '">' +
-                '<span class="sat-circle">' + (idx + 1) + '</span>' +
-                '<div>' +
-                  '<span class="sat-date-text">' + formatFullDate(dt) + '</span>' +
-                  '<span class="sat-sub-text">' + (past ? 'منقضٍ • 5 سا' : 'مرتقب • 5 سا') + '</span>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join('');
-
-          card.innerHTML =
-            '<div class="month-sat-head">' +
-              '<h3 class="month-sat-title">' + titlePrefix + ' — ' + grp.label + '</h3>' +
-              '<span class="month-sat-hours">' + grp.items.length + ' سبت • ' + (grp.items.length * HOURS_PER_DAY) + ' سا</span>' +
-            '</div>' +
-            '<div class="sat-chips-grid">' + chips + '</div>';
-          container.appendChild(card);
-        });
-      }
-
-      renderSatMonths(satBlock1, 'بين الدورتين 1');
-      renderSatMonths(satBlock2, 'بين الدورتين 2');
-    })();
-  </script>
+  <script src="js/render-calendar.js"></script>
 </body>
 </html>
