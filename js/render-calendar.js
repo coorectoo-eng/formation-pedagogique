@@ -26,11 +26,15 @@
   }
 
   function sameDay(a, b) {
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    return (
+      a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate()
+    );
   }
 
   function formatArDate(dt) {
-    return String(dt.getDate()).padStart(2, '0') + ' ' + monthsAr[dt.getMonth()] + ' ' + dt.getFullYear();
+    return 'السبت ' + String(dt.getDate()).padStart(2, '0') + ' ' + monthsAr[dt.getMonth()] + ' ' + dt.getFullYear();
   }
 
   function expandBlockDays(blk) {
@@ -48,28 +52,13 @@
     return list;
   }
 
-  function setText(id, value) {
+  function setText(id, val) {
     const el = document.getElementById(id);
-    if (el) el.textContent = value;
-  }
-
-  function ensureContainer() {
-    let container = document.getElementById('vertical-nodes') || document.getElementById('blocks-grid');
-    if (container) return container;
-
-    const card = document.querySelector('.content-card') || document.querySelector('.page-wrap') || document.body;
-    const board = document.createElement('div');
-    board.className = 'bead-board';
-    board.innerHTML =
-      '<div class="bead-header"><h2 class="bead-title">المسار العمودي للتكوين النظري</h2></div>' +
-      '<div class="vertical-track"><div id="vertical-track-fill" class="vertical-track-fill"></div><div id="vertical-nodes"></div></div>' +
-      '<div id="selected-day-info" class="selected-day-info">انقر على أي دائرة صغيرة لعرض تاريخ يوم السبت المحدد.</div>';
-    card.appendChild(board);
-    return document.getElementById('vertical-nodes');
+    if (el) el.textContent = val;
   }
 
   function render(data) {
-    const container = ensureContainer();
+    const container = document.getElementById('unified-nodes');
     if (!container) return;
 
     const hoursPerDay = Number(data.hoursPerDay) || 5;
@@ -99,11 +88,12 @@
 
     setTimeout(function () {
       const bar = document.getElementById('master-progress-fill');
-      const vFill = document.getElementById('vertical-track-fill');
+      const vFill = document.getElementById('unified-track-fill');
       if (bar) bar.style.width = pct + '%';
       if (vFill) vFill.style.height = pct + '%';
     }, 120);
 
+    // تحديد اليوم الموافق للشرطة البارقة (أقرب يوم قادم أو اليوم المطابق)
     let activeDay = allDays.find(function (dt) { return sameDay(dt, today); });
     if (!activeDay && allDays.length > 0) {
       activeDay = allDays.find(function (dt) { return dt > today; }) || allDays[allDays.length - 1];
@@ -116,69 +106,58 @@
       const count = blk.days.length;
       const hours = count * hoursPerDay;
       const doneInBlock = blk.days.filter(function (dt) { return dt <= today; }).length;
-      const isDone = count > 0 && doneInBlock === count;
 
       if (blk.kind === 'saturday') {
-        const beads = blk.days.map(function (dt, idx) {
-          const past = dt < today;
+        blk.days.forEach(function (dt, idx) {
+          const isPast = dt < today;
           const isToday = activeDay && sameDay(dt, activeDay);
-          const cls = 'sat-bead-btn' + (isToday ? ' is-today' : (past ? ' is-done' : ''));
-          const label = 'السبت ' + formatArDate(dt);
-          return '<button type="button" class="' + cls + '" data-label="' + label + '" title="' + label + '">' + (idx + 1) + '</button>';
-        }).join('');
+          const rowCls = 'u-sat-row' + (isToday ? ' is-today' : (isPast ? ' is-done' : ''));
+          const sparkHtml = isToday ? '<span class="sat-spark-orb" title="اليوم الموافق"></span>' : '';
+          const pointerHtml = isToday ? '<span class="here-pointer">← أنت هنا</span>' : '';
+          const statusText = isPast ? 'منقضٍ • ' + hoursPerDay + ' سا' : 'مرتقب • ' + hoursPerDay + ' سا';
 
-        html +=
-          '<div class="v-node">' +
-            '<div class="v-sat-group">' +
-              '<div class="v-sat-head">' +
-                '<span>' + blk.label + ' (' + blk.dates + ')</span>' +
-                '<span>' + count + ' دوائر سبت • ' + hours + ' سا</span>' +
-              '</div>' +
-              '<div class="sat-beads-line">' + beads + '</div>' +
-            '</div>' +
-          '</div>';
+          html +=
+            '<div class="' + rowCls + '">' +
+              '<span class="sat-dash-marker">' +
+                sparkHtml +
+                '<span class="sat-dash-line"></span>' +
+              '</span>' +
+              '<span class="sat-date-label">' + (idx + 1) + '. ' + formatArDate(dt) + '</span>' +
+              pointerHtml +
+              '<span class="sat-meta-tag">' + statusText + '</span>' +
+            '</div>';
+        });
       } else {
         stageIndex += 1;
         const code = blk.code || String(stageIndex);
+        const isDone = count > 0 && doneInBlock === count;
         html +=
-          '<div class="v-node">' +
-            '<div class="big-orb ' + (isDone ? 'is-done' : '') + '">' +
-              '<span class="orb-num">' + code + '</span>' +
-              '<span class="orb-sub">' + count + 'ي</span>' +
+          '<div class="u-stage-row">' +
+            '<div class="u-stage-orb ' + (isDone ? 'is-done' : '') + '">' +
+              '<span class="orb-n">' + code + '</span>' +
+              '<span class="orb-s">' + count + 'ي</span>' +
             '</div>' +
-            '<div class="v-stage-row">' +
-              '<div class="v-stage-meta">' +
-                '<h3>' + blk.label + '</h3>' +
-                '<p>' + blk.dates + ' — منجز: ' + doneInBlock + ' / ' + count + ' أيام</p>' +
-              '</div>' +
-              '<span class="v-badge">' + count + ' أيام • ' + hours + ' سا</span>' +
+            '<div>' +
+              '<h3 class="u-stage-title">' + blk.label + '</h3>' +
+              '<span class="u-stage-sub">' + blk.dates + ' — منجز: ' + doneInBlock + ' / ' + count + ' أيام</span>' +
             '</div>' +
+            '<span class="u-stage-pill">' + count + ' أيام • ' + hours + ' سا</span>' +
           '</div>';
       }
     });
 
     const exam = data.exam;
     html +=
-      '<div class="v-node">' +
-        '<div class="big-orb is-exam"><span class="orb-num">★</span><span class="orb-sub">3أ</span></div>' +
-        '<div class="v-stage-row is-exam">' +
-          '<div class="v-stage-meta"><h3>' + exam.title + '</h3><p>' + exam.dates + ' — ' + exam.note + '</p></div>' +
-          '<span class="v-badge">الختام</span>' +
+      '<div class="u-stage-row is-exam">' +
+        '<div class="u-stage-orb is-exam"><span class="orb-n">★</span><span class="orb-s">3أ</span></div>' +
+        '<div>' +
+          '<h3 class="u-stage-title">' + exam.title + '</h3>' +
+          '<span class="u-stage-sub">' + exam.dates + ' — ' + exam.note + '</span>' +
         '</div>' +
+        '<span class="u-stage-pill">الختام</span>' +
       '</div>';
 
     container.innerHTML = html;
-
-    const infoEl = document.getElementById('selected-day-info');
-    if (activeDay && infoEl) {
-      infoEl.textContent = 'الموقع الحالي على المسبحة: ' + formatArDate(activeDay) + ' (5 ساعات تكوينية).';
-    }
-
-    container.querySelectorAll('.sat-bead-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (infoEl) infoEl.textContent = 'التاريخ المحدد: ' + btn.dataset.label + ' — الحجم الساعي: 5 ساعات.';
-      });
-    });
   }
 
   function start() {
