@@ -1,5 +1,5 @@
 (function () {
-  const FALLBACK_DATA = {
+  const DATA = {
     hoursPerDay: 5,
     exam: {
       title: 'الامتحانات النهائية ومناقشة المذكرة',
@@ -26,11 +26,7 @@
   }
 
   function sameDay(a, b) {
-    return (
-      a.getFullYear() === b.getFullYear() &&
-      a.getMonth() === b.getMonth() &&
-      a.getDate() === b.getDate()
-    );
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   }
 
   function formatArDate(dt) {
@@ -44,9 +40,7 @@
     for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
       const dow = cur.getDay();
       if (blk.mode === 'saturday-only') {
-        if (dow === 6) {
-          list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
-        }
+        if (dow === 6) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
       } else if (dow !== 5) {
         list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
       }
@@ -59,8 +53,23 @@
     if (el) el.textContent = value;
   }
 
-  function renderCalendar(data) {
-    const container = document.getElementById('vertical-nodes');
+  function ensureContainer() {
+    let container = document.getElementById('vertical-nodes') || document.getElementById('blocks-grid');
+    if (container) return container;
+
+    const card = document.querySelector('.content-card') || document.querySelector('.page-wrap') || document.body;
+    const board = document.createElement('div');
+    board.className = 'bead-board';
+    board.innerHTML =
+      '<div class="bead-header"><h2 class="bead-title">المسار العمودي للتكوين النظري</h2></div>' +
+      '<div class="vertical-track"><div id="vertical-track-fill" class="vertical-track-fill"></div><div id="vertical-nodes"></div></div>' +
+      '<div id="selected-day-info" class="selected-day-info">انقر على أي دائرة صغيرة لعرض تاريخ يوم السبت المحدد.</div>';
+    card.appendChild(board);
+    return document.getElementById('vertical-nodes');
+  }
+
+  function render(data) {
+    const container = ensureContainer();
     if (!container) return;
 
     const hoursPerDay = Number(data.hoursPerDay) || 5;
@@ -71,10 +80,7 @@
       return Object.assign({}, blk, { days: expandBlockDays(blk) });
     });
 
-    const allDays = blocksWithDays.reduce(function (acc, b) {
-      return acc.concat(b.days);
-    }, []);
-
+    const allDays = blocksWithDays.reduce(function (acc, b) { return acc.concat(b.days); }, []);
     const totalDays = allDays.length;
     const totalHours = totalDays * hoursPerDay;
     const doneDays = allDays.filter(function (dt) { return dt <= today; }).length;
@@ -118,11 +124,7 @@
           const isToday = activeDay && sameDay(dt, activeDay);
           const cls = 'sat-bead-btn' + (isToday ? ' is-today' : (past ? ' is-done' : ''));
           const label = 'السبت ' + formatArDate(dt);
-          return (
-            '<button type="button" class="' + cls + '" data-label="' + label + '" title="' + label + '">' +
-              (idx + 1) +
-            '</button>'
-          );
+          return '<button type="button" class="' + cls + '" data-label="' + label + '" title="' + label + '">' + (idx + 1) + '</button>';
         }).join('');
 
         html +=
@@ -155,23 +157,12 @@
       }
     });
 
-    const exam = data.exam || {
-      title: 'الامتحانات النهائية ومناقشة المذكرة',
-      dates: '17 و 18 و 19 جويلية 2027',
-      note: 'ختام المسار.'
-    };
-
+    const exam = data.exam;
     html +=
       '<div class="v-node">' +
-        '<div class="big-orb is-exam">' +
-          '<span class="orb-num">★</span>' +
-          '<span class="orb-sub">3أ</span>' +
-        '</div>' +
+        '<div class="big-orb is-exam"><span class="orb-num">★</span><span class="orb-sub">3أ</span></div>' +
         '<div class="v-stage-row is-exam">' +
-          '<div class="v-stage-meta">' +
-            '<h3>' + exam.title + '</h3>' +
-            '<p>' + exam.dates + ' — ' + exam.note + '</p>' +
-          '</div>' +
+          '<div class="v-stage-meta"><h3>' + exam.title + '</h3><p>' + exam.dates + ' — ' + exam.note + '</p></div>' +
           '<span class="v-badge">الختام</span>' +
         '</div>' +
       '</div>';
@@ -185,24 +176,26 @@
 
     container.querySelectorAll('.sat-bead-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (infoEl) {
-          infoEl.textContent = 'التاريخ المحدد: ' + btn.dataset.label + ' — الحجم الساعي: 5 ساعات.';
-        }
+        if (infoEl) infoEl.textContent = 'التاريخ المحدد: ' + btn.dataset.label + ' — الحجم الساعي: 5 ساعات.';
       });
     });
   }
 
-  function init() {
-    if (typeof fetch !== 'function') {
-      renderCalendar(FALLBACK_DATA);
-      return;
+  function start() {
+    render(DATA);
+    if (typeof fetch === 'function') {
+      fetch('data/calendar.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (json) {
+          if (json && Array.isArray(json.blocks) && json.blocks.length) render(json);
+        })
+        .catch(function () {});
     }
+  }
 
-    fetch('data/calendar.json', { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('fallback');
-        return res.json();
-      })
-      .then(function (data) {
-        if (!data || !Array.isArray(data.blocks)) throw new Error('invalid-schema');
-        renderCalendar(
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
