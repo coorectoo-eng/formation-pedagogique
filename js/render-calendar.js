@@ -115,7 +115,7 @@
           '<span class="spine-banner-meta">' + count + ' أيام • ' + hours + ' سا</span>' +
         '</div>';
 
-      blk.days.forEach(function (dt, idx) {
+      blk.days.forEach(function (dt) {
         const isPast = dt < today;
         const isToday = activeDay && sameDay(dt, activeDay);
         const rowCls = 'day-row' + (isToday ? ' is-today' : (isPast ? ' is-done' : ''));
@@ -135,7 +135,7 @@
               centerHtml +
             '</div>' +
             '<div class="col-left">' +
-              '<span>' + (idx + 1) + '. ' + formatDateShort(dt) + '</span>' +
+              '<span>' + formatDateShort(dt) + '</span>' +
               '<span class="hrs-mini">' + hoursPerDay + ' سا</span>' +
             '</div>' +
           '</div>';
