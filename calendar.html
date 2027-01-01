@@ -12,13 +12,11 @@
       --cal-gold: #c9a227;
       --cal-gold-soft: #fdf7e6;
       --cal-crimson: #8f1d24;
-      --cal-crimson-soft: #fdf2f3;
       --cal-ink: #0f172a;
       --cal-muted: #475569;
       --cal-border: #dbe3ec;
     }
 
-    /* لوحة النسبة والساعات (التركيز الأساسي) */
     .kpi-hero-panel {
       background: linear-gradient(135deg, var(--cal-forest) 0%, var(--cal-forest-2) 100%);
       color: #ffffff;
@@ -49,12 +47,11 @@
       font-weight: 900;
       line-height: 1;
       color: #f3d36b;
-      letter-spacing: -1px;
     }
 
     .percent-label {
       margin-top: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #e2e8f0;
       font-weight: 700;
     }
@@ -133,7 +130,6 @@
       font-weight: 700;
     }
 
-    /* المسار العمودي من الأعلى إلى الأسفل */
     .v-spine {
       position: relative;
       padding-right: 44px;
@@ -148,16 +144,12 @@
       right: 16px;
       width: 4px;
       border-radius: 999px;
-      background: linear-gradient(180deg, var(--cal-forest-2) 0%, var(--cal-gold) 78%, var(--cal-crimson) 100%);
+      background: linear-gradient(180deg, var(--cal-forest-2) 0%, var(--cal-gold) 82%, var(--cal-crimson) 100%);
     }
 
     .spine-node {
       position: relative;
-      margin-bottom: 24px;
-    }
-
-    .spine-node:last-child {
-      margin-bottom: 0;
+      margin-bottom: 22px;
     }
 
     .spine-dot {
@@ -171,24 +163,17 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #ffffff;
       border: 3px solid var(--cal-forest-2);
       color: var(--cal-forest);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
       z-index: 2;
     }
 
-    .spine-node.is-cycle .spine-dot {
+    .spine-node.is-block .spine-dot {
       background: var(--cal-forest);
       color: #ffffff;
       border-color: var(--cal-gold);
-    }
-
-    .spine-node.is-memo .spine-dot {
-      background: var(--cal-gold);
-      color: #ffffff;
-      border-color: #7c5f0c;
     }
 
     .spine-node.is-exam .spine-dot {
@@ -198,39 +183,34 @@
       background: var(--cal-crimson);
       color: #ffffff;
       border-color: #f3d36b;
-      box-shadow: 0 0 0 6px rgba(143, 29, 36, 0.18);
     }
 
-    /* بطاقة الدورة */
-    .cycle-banner {
+    .block-card {
       background: linear-gradient(120deg, #f3f9f5 0%, #ffffff 100%);
       border: 1.5px solid #b7d4c4;
       border-right: 6px solid var(--cal-forest-2);
       border-radius: 15px;
       padding: 16px 20px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
     }
 
-    .cycle-banner h3 {
-      margin: 4px 0 4px;
+    .block-card h3 {
+      margin: 6px 0 4px;
       color: var(--cal-forest);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
     }
 
-    .cycle-banner p {
+    .block-card p {
       margin: 0;
       color: var(--cal-muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
-    /* مربع الشهر الذي يجمع أيام السبت داخله */
     .month-sat-card {
       background: #ffffff;
       border: 1.5px solid var(--cal-border);
       border-top: 4px solid var(--cal-gold);
       border-radius: 16px;
       padding: 16px 18px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
     }
 
     .month-sat-head {
@@ -245,10 +225,10 @@
     }
 
     .month-sat-title {
-      font-size: 1.05rem;
+      margin: 0;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--cal-forest);
-      margin: 0;
     }
 
     .month-sat-hours {
@@ -275,27 +255,13 @@
       border-radius: 12px;
       border: 1.5px solid #e2e8f0;
       background: #f8fafc;
-      cursor: pointer;
-      transition: all 0.2s ease;
       text-align: right;
       font-family: inherit;
-    }
-
-    .sat-chip:hover {
-      border-color: var(--cal-gold);
-      background: var(--cal-gold-soft);
-      transform: translateY(-1px);
     }
 
     .sat-chip.is-past {
       background: #f2f9f5;
       border-color: #b7d4c4;
-    }
-
-    .sat-chip.is-selected {
-      border-color: var(--cal-forest);
-      box-shadow: 0 0 0 3px rgba(20, 54, 40, 0.14);
-      background: #ffffff;
     }
 
     .sat-circle {
@@ -320,10 +286,9 @@
     }
 
     .sat-date-text {
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--cal-ink);
-      line-height: 1.35;
     }
 
     .sat-sub-text {
@@ -332,41 +297,23 @@
       color: var(--cal-muted);
     }
 
-    /* بطاقة المذكرات */
-    .memo-banner {
-      background: var(--cal-gold-soft);
-      border: 1.5px solid #e6c667;
-      border-right: 6px solid var(--cal-gold);
-      border-radius: 15px;
-      padding: 16px 20px;
-    }
-
-    .memo-banner h3 {
-      margin: 4px 0 4px;
-      color: #7c5f0c;
-      font-size: 1.12rem;
-    }
-
-    /* المرحلة الأخيرة: الامتحانات */
     .exam-final-card {
       background: linear-gradient(135deg, var(--cal-crimson) 0%, #5c1015 100%);
       color: #ffffff;
       border: 2px solid #f3d36b;
       border-radius: 18px;
       padding: 22px 24px;
-      box-shadow: 0 14px 30px rgba(143, 29, 36, 0.25);
     }
 
     .exam-final-card h3 {
       margin: 6px 0 6px;
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       color: #fffbeb;
     }
 
     .exam-final-card p {
       margin: 0;
       color: #fde8ea;
-      font-size: 0.96rem;
     }
 
     .tag-pill {
@@ -384,17 +331,6 @@
       color: #4a0b0f;
     }
 
-    .selected-bar {
-      margin-top: 24px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1.5px solid var(--cal-border);
-      border-right: 5px solid var(--cal-gold);
-      font-size: 0.93rem;
-      color: var(--cal-ink);
-    }
-
     @media (max-width: 820px) {
       .kpi-top-row { grid-template-columns: 1fr; }
       .hours-strip { grid-template-columns: 1fr; }
@@ -405,9 +341,9 @@
   <div class="news-ticker">
     <div class="ticker-label">أخبار عاجلة</div>
     <div class="ticker-track"><div class="ticker-content">
-      <span>انطلاق الدورات التكوينية النظرية: 19–31 ديسمبر 2026</span>
-      <span>الحجم الساعي الإجمالي: 255 ساعة (5 ساعات لكل يومي تكويني/سبت)</span>
-      <span>امتحانات نهاية التكوين: 17 و 18 و 19 جويلية 2027</span>
+      <span>التكوين النظري: 51 يوماً تكوينياً = 255 ساعة (5 ساعات/يوم)</span>
+      <span>امتحان نهاية التكوين ومناقشة المذكرة: 17 و 18 و 19 جويلية 2027</span>
+      <span>ثانوية الإخوة الزحاف — عين تموشنت</span>
     </div></div>
   </div>
 
@@ -432,58 +368,48 @@
   </nav>
 
   <section class="page-hero">
-    <h1>الرزنامة الزمنية للتكوين</h1>
-    <p>متابعة عمودية للدورات الثلاث وأيام السبت حسب الأشهر والمذكرات والامتحانات النهائية</p>
+    <h1>الرزنامة الزمنية للتكوين النظري</h1>
+    <p>مضبوطة وفق الرزنامة الرسمية (51 يوماً = 255 ساعة)</p>
   </section>
 
   <div class="page-wrap">
     <div class="content-card">
-
-      <!-- لوحة النسبة والساعات -->
       <div class="kpi-hero-panel">
         <div class="kpi-top-row">
           <div class="percent-ring-card">
             <div id="pct-value" class="percent-big">0%</div>
-            <div class="percent-label">نسبة إنجاز التكوين (من 255 سا)</div>
+            <div class="percent-label">نسبة الإنجاز (من 255 سا)</div>
           </div>
-
           <div>
             <div class="hours-strip">
               <div class="hour-box done-box">
                 <span class="h-lbl">الساعات التي مرت</span>
                 <span id="hours-done" class="h-val">0 سا</span>
-                <span id="sat-done-sub" class="h-sub">0 يوم سبت × 5 سا</span>
+                <span id="days-done-sub" class="h-sub">0 يوم × 5 سا</span>
               </div>
               <div class="hour-box rem-box">
                 <span class="h-lbl">الساعات المتبقية</span>
                 <span id="hours-rem" class="h-val">255 سا</span>
-                <span class="h-sub">من أصل 255 ساعة</span>
+                <span id="days-rem-sub" class="h-sub">51 يوم متبقٍ</span>
               </div>
               <div class="hour-box">
-                <span class="h-lbl">قاعدة الاحتساب</span>
-                <span class="h-val">5 سا</span>
-                <span class="h-sub">لكل يوم سبت تكويني</span>
+                <span class="h-lbl">الحجم الإجمالي</span>
+                <span class="h-val">255 سا</span>
+                <span class="h-sub">51 يوماً × 5 ساعات</span>
               </div>
             </div>
-
             <div class="master-progress-track">
               <div id="master-progress-fill" class="master-progress-fill"></div>
             </div>
           </div>
         </div>
-
         <div class="kpi-footer-note">
           <span id="current-stage-text" class="stage-pill-light">المرحلة الحالية: جاري التحديد...</span>
-          <span>ملاحظة: يتم احتساب الساعات المنجزة تلقائياً حسب أيام السبت المنقضية حتى اليوم (بحد أقصى 255 ساعة).</span>
+          <span>الاحتساب يستثني يوم الجمعة ويعتمد أيام السبت المقررة فقط.</span>
         </div>
       </div>
 
-      <!-- المسار العمودي من الأعلى إلى الأسفل -->
       <div id="v-spine" class="v-spine"></div>
-
-      <div id="selected-bar" class="selected-bar">
-        اضغط على أي يوم سبت داخل المربعات الشهرية لعرض تفاصيله وموقعه.
-      </div>
     </div>
   </div>
 
@@ -496,166 +422,161 @@
 
   <script>
     (function () {
-      const TOTAL_HOURS = 255;
-      const HOURS_PER_SATURDAY = 5;
-
+      const HOURS_PER_DAY = 5;
       const monthsAr = [
         'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
         'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
       ];
 
-      function formatFullDate(d) {
-        const day = String(d.getDate()).padStart(2, '0');
-        return 'السبت ' + day + ' ' + monthsAr[d.getMonth()] + ' ' + d.getFullYear();
+      function d(y, m, day) {
+        return new Date(y, m - 1, day);
       }
 
-      // توليد أيام السبت من 19 ديسمبر 2026 إلى 19 جويلية 2027 وتجميعها حسب الشهر
-      const monthGroupsMap = new Map();
-      const allSaturdays = [];
-      const cur = new Date(2026, 11, 19);
-      const endLimit = new Date(2027, 6, 19);
+      function formatFullDate(date) {
+        const day = String(date.getDate()).padStart(2, '0');
+        return 'السبت ' + day + ' ' + monthsAr[date.getMonth()] + ' ' + date.getFullYear();
+      }
 
-      while (cur <= endLimit) {
-        const copy = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate());
-        const key = copy.getFullYear() + '-' + String(copy.getMonth() + 1).padStart(2, '0');
-        if (!monthGroupsMap.has(key)) {
-          monthGroupsMap.set(key, {
-            key: key,
-            label: monthsAr[copy.getMonth()] + ' ' + copy.getFullYear(),
-            saturdays: []
-          });
+      function expandRangeNoFriday(start, end) {
+        const list = [];
+        for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
+          if (cur.getDay() !== 5) {
+            list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+          }
         }
-        const satObj = { date: copy, label: formatFullDate(copy) };
-        monthGroupsMap.get(key).saturdays.push(satObj);
-        allSaturdays.push(satObj);
-        cur.setDate(cur.getDate() + 7);
+        return list;
       }
+
+      function expandSaturdaysOnly(start, end) {
+        const list = [];
+        for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
+          if (cur.getDay() === 6) {
+            list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+          }
+        }
+        return list;
+      }
+
+      const winterDays = expandRangeNoFriday(d(2026, 12, 19), d(2026, 12, 31)); // 12
+      const satBlock1  = expandSaturdaysOnly(d(2027, 1, 2), d(2027, 3, 6));     // 10
+      const springDays = expandRangeNoFriday(d(2027, 3, 20), d(2027, 4, 1));    // 11
+      const satBlock2  = expandSaturdaysOnly(d(2027, 4, 10), d(2027, 5, 22));   // 7
+      const summerDays = expandRangeNoFriday(d(2027, 7, 3), d(2027, 7, 15));    // 11
+
+      const allTrainingDays = [
+        ...winterDays,
+        ...satBlock1,
+        ...springDays,
+        ...satBlock2,
+        ...summerDays
+      ];
+
+      const totalDays = allTrainingDays.length; // 51
+      const totalHours = totalDays * HOURS_PER_DAY; // 255
 
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      // احتساب الساعات المنجزة والمتبقية (5 ساعات لكل سبت مرّ)
-      const pastSaturdaysCount = allSaturdays.filter(function (s) {
-        return s.date <= today;
-      }).length;
-
-      const doneHours = Math.min(TOTAL_HOURS, pastSaturdaysCount * HOURS_PER_SATURDAY);
-      const remHours = Math.max(0, TOTAL_HOURS - doneHours);
-      const pct = Math.round((doneHours / TOTAL_HOURS) * 100);
+      const doneDays = allTrainingDays.filter(function (dt) { return dt <= today; }).length;
+      const remDays = totalDays - doneDays;
+      const doneHours = doneDays * HOURS_PER_DAY;
+      const remHours = remDays * HOURS_PER_DAY;
+      const pct = Math.round((doneHours / totalHours) * 100);
 
       document.getElementById('pct-value').textContent = pct + '%';
       document.getElementById('hours-done').textContent = doneHours + ' سا';
       document.getElementById('hours-rem').textContent = remHours + ' سا';
-      document.getElementById('sat-done-sub').textContent = pastSaturdaysCount + ' يوم سبت × 5 سا';
+      document.getElementById('days-done-sub').textContent = doneDays + ' يوم × 5 سا';
+      document.getElementById('days-rem-sub').textContent = remDays + ' يوم متبقٍ';
       setTimeout(function () {
         document.getElementById('master-progress-fill').style.width = pct + '%';
       }, 100);
 
-      // تحديد المرحلة الحالية
-      let stageText = 'الدورة التكوينية الأولى';
-      if (today >= new Date(2027, 6, 17)) {
-        stageText = 'المرحلة الأخيرة: الامتحانات النهائية';
-      } else if (today >= new Date(2027, 5, 21)) {
-        stageText = 'مرحلة تقديم وإيداع المذكرات';
-      } else if (today >= new Date(2027, 4, 1)) {
-        stageText = 'الدورة التكوينية الثالثة';
-      } else if (today >= new Date(2027, 1, 1)) {
-        stageText = 'الدورة التكوينية الثانية';
+      let stageText = 'عطلة الشتاء (19 – 31 ديسمبر 2026)';
+      if (today >= d(2027, 7, 17)) {
+        stageText = 'امتحان نهاية التكوين ومناقشة المذكرة';
+      } else if (today >= d(2027, 7, 3)) {
+        stageText = 'فترة كل الأيام (03 – 15 جويلية 2027)';
+      } else if (today >= d(2027, 4, 10)) {
+        stageText = 'أيام السبت فقط (10 أفريل – 22 ماي 2027)';
+      } else if (today >= d(2027, 3, 20)) {
+        stageText = 'عطلة الربيع (20 مارس – 01 أفريل 2027)';
+      } else if (today >= d(2027, 1, 2)) {
+        stageText = 'أيام السبت فقط (02 جانفي – 06 مارس 2027)';
       }
       document.getElementById('current-stage-text').textContent = 'المرحلة الحالية: ' + stageText;
 
       const spine = document.getElementById('v-spine');
-      const selectedBar = document.getElementById('selected-bar');
 
-      function addCycleNode(num, title, period, desc) {
+      function addBlock(num, period, title, count) {
         const node = document.createElement('div');
-        node.className = 'spine-node is-cycle';
+        node.className = 'spine-node is-block';
         node.innerHTML =
           '<div class="spine-dot">' + num + '</div>' +
-          '<div class="cycle-banner">' +
+          '<div class="block-card">' +
             '<span class="tag-pill">' + period + '</span>' +
             '<h3>' + title + '</h3>' +
-            '<p>' + desc + '</p>' +
+            '<p>' + count + ' يوماً تكوينياً (' + (count * HOURS_PER_DAY) + ' ساعة) — باستثناء يوم الجمعة.</p>' +
           '</div>';
         spine.appendChild(node);
       }
 
-      function addMonthSaturdaysNode(group) {
-        const node = document.createElement('div');
-        node.className = 'spine-node is-month';
-        const satHours = group.saturdays.length * HOURS_PER_SATURDAY;
-
-        const chipsHtml = group.saturdays.map(function (s, idx) {
-          const isPast = s.date <= today;
-          return (
-            '<button type="button" class="sat-chip ' + (isPast ? 'is-past' : '') + '" data-date="' + s.label + '">' +
-              '<span class="sat-circle">' + (idx + 1) + '</span>' +
-              '<span>' +
-                '<span class="sat-date-text">' + s.label + '</span>' +
-                '<span class="sat-sub-text">' + (isPast ? 'منقضٍ • 5 سا' : 'مرتقب • 5 سا') + '</span>' +
-              '</span>' +
-            '</button>'
-          );
-        }).join('');
-
-        node.innerHTML =
-          '<div class="spine-dot">س</div>' +
-          '<div class="month-sat-card">' +
-            '<div class="month-sat-head">' +
-              '<h3 class="month-sat-title">أيام السبت — ' + group.label + '</h3>' +
-              '<span class="month-sat-hours">' + group.saturdays.length + ' سبت • ' + satHours + ' ساعة</span>' +
-            '</div>' +
-            '<div class="sat-chips-grid">' + chipsHtml + '</div>' +
-          '</div>';
-
-        node.querySelectorAll('.sat-chip').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            spine.querySelectorAll('.sat-chip').forEach(function (b) { b.classList.remove('is-selected'); });
-            btn.classList.add('is-selected');
-            selectedBar.innerHTML = '<strong>المحدد:</strong> ' + btn.dataset.date + ' — الحصة التكوينية: 5 ساعات.';
-          });
+      function addSatMonths(datesList, titlePrefix) {
+        const groups = new Map();
+        datesList.forEach(function (dt) {
+          const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+          if (!groups.has(key)) {
+            groups.set(key, {
+              label: monthsAr[dt.getMonth()] + ' ' + dt.getFullYear(),
+              items: []
+            });
+          }
+          groups.get(key).items.push(dt);
         });
 
-        spine.appendChild(node);
+        groups.forEach(function (grp) {
+          const node = document.createElement('div');
+          node.className = 'spine-node is-month';
+          const chips = grp.items.map(function (dt, idx) {
+            const past = dt <= today;
+            return (
+              '<div class="sat-chip ' + (past ? 'is-past' : '') + '">' +
+                '<span class="sat-circle">' + (idx + 1) + '</span>' +
+                '<div>' +
+                  '<span class="sat-date-text">' + formatFullDate(dt) + '</span>' +
+                  '<span class="sat-sub-text">' + (past ? 'منقضٍ • 5 سا' : 'مرتقب • 5 سا') + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          node.innerHTML =
+            '<div class="spine-dot">س</div>' +
+            '<div class="month-sat-card">' +
+              '<div class="month-sat-head">' +
+                '<h3 class="month-sat-title">' + titlePrefix + ' — ' + grp.label + '</h3>' +
+                '<span class="month-sat-hours">' + grp.items.length + ' سبت • ' + (grp.items.length * HOURS_PER_DAY) + ' سا</span>' +
+              '</div>' +
+              '<div class="sat-chips-grid">' + chips + '</div>' +
+            '</div>';
+          spine.appendChild(node);
+        });
       }
 
-      // بناء المسار العمودي بالترتيب المطلوب
-      addCycleNode(1, 'الدورة التكوينية الأولى', '19 – 31 ديسمبر 2026', 'انطلاق التكوين النظري ومتابعة الوحدات الأولى.');
+      addBlock(1, '19 – 31 ديسمبر 2026', 'عطلة الشتاء (كل الأيام ما عدا الجمعة)', winterDays.length);
+      addSatMonths(satBlock1, 'أيام السبت فقط (02 جانفي – 06 مارس 2027)');
+      addBlock(2, '20 مارس – 01 أفريل 2027', 'عطلة الربيع (كل الأيام ما عدا الجمعة)', springDays.length);
+      addSatMonths(satBlock2, 'أيام السبت فقط (10 أفريل – 22 ماي 2027)');
+      addBlock(3, '03 – 15 جويلية 2027', 'فترة كل الأيام (ما عدا الجمعة)', summerDays.length);
 
-      const keys = Array.from(monthGroupsMap.keys());
-      keys.forEach(function (key) {
-        const group = monthGroupsMap.get(key);
-        addMonthSaturdaysNode(group);
-
-        if (key === '2027-01') {
-          addCycleNode(2, 'الدورة التكوينية الثانية', 'فيفري – مارس 2027', 'مواصلة التكوين وتعميق التطبيقات الميدانية.');
-        }
-        if (key === '2027-04') {
-          addCycleNode(3, 'الدورة التكوينية الثالثة', 'ماي – جوان 2027', 'استكمال آخر الوحدات التكوينية.');
-        }
-        if (key === '2027-06') {
-          const memoNode = document.createElement('div');
-          memoNode.className = 'spine-node is-memo';
-          memoNode.innerHTML =
-            '<div class="spine-dot">📄</div>' +
-            '<div class="memo-banner">' +
-              '<span class="tag-pill">21 جوان – 16 جويلية 2027</span>' +
-              '<h3>تقديم وإيداع المذكرات</h3>' +
-              '<p>إيداع مذكرات نهاية التكوين وفق الآجال المحددة.</p>' +
-            '</div>';
-          spine.appendChild(memoNode);
-        }
-      });
-
-      // المرحلة الأخيرة: الامتحانات
       const examNode = document.createElement('div');
       examNode.className = 'spine-node is-exam';
       examNode.innerHTML =
         '<div class="spine-dot">★</div>' +
         '<div class="exam-final-card">' +
-          '<span class="tag-pill">المرحلة الختامية • 17 – 19 جويلية 2027</span>' +
-          '<h3>امتحانات نهاية التكوين</h3>' +
-          '<p>ختام المسار التكويني المتخصص (17 و 18 و 19 جويلية 2027) — المجموع: 255 ساعة.</p>' +
+          '<span class="tag-pill">17 و 18 و 19 جويلية 2027</span>' +
+          '<h3>امتحان نهاية التكوين ومناقشة مذكرة نهاية التكوين</h3>' +
+          '<p>ختام المسار بعد استكمال 51 يوماً تكوينياً (255 ساعة).</p>' +
         '</div>';
       spine.appendChild(examNode);
     })();
