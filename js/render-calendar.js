@@ -1,5 +1,5 @@
 (function () {
-  // بيانات احتياطية تعمل حتى عند فتح الملف محلياً بدون سيرفر
+  // بيانات احتياطية مطابقة للرزنامة الرسمية (51 يوماً = 255 ساعة)
   const FALLBACK_DATA = {
     hoursPerDay: 5,
     exam: {
@@ -28,7 +28,9 @@
     const end = parseIsoDate(endStr);
     const list = [];
     for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-      if (cur.getDay() !== 5) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      if (cur.getDay() !== 5) {
+        list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      }
     }
     return list;
   }
@@ -38,7 +40,9 @@
     const end = parseIsoDate(endStr);
     const list = [];
     for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
-      if (cur.getDay() === 6) list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      if (cur.getDay() === 6) {
+        list.push(new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      }
     }
     return list;
   }
@@ -68,8 +72,8 @@
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    const totalDays = allDays.length; // 51
-    const totalHours = totalDays * hoursPerDay; // 255
+    const totalDays = allDays.length;
+    const totalHours = totalDays * hoursPerDay;
     const doneDays = allDays.filter(function (dt) { return dt <= today; }).length;
     const remDays = Math.max(0, totalDays - doneDays);
     const doneHours = doneDays * hoursPerDay;
@@ -77,8 +81,17 @@
     const pct = totalHours > 0 ? Math.round((doneHours / totalHours) * 100) : 0;
 
     return {
-      hoursPerDay, totalDays, totalHours, doneDays, remDays, doneHours, remHours, pct,
-      stageMetrics, satMetrics, exam: data.exam
+      hoursPerDay: hoursPerDay,
+      totalDays: totalDays,
+      totalHours: totalHours,
+      doneDays: doneDays,
+      remDays: remDays,
+      doneHours: doneHours,
+      remHours: remHours,
+      pct: pct,
+      stageMetrics: stageMetrics,
+      satMetrics: satMetrics,
+      exam: data.exam
     };
   }
 
@@ -97,6 +110,7 @@
 
   function renderCalendarPage(metrics) {
     const rowEl = document.getElementById('h-stages-row');
+    const gapsEl = document.getElementById('h-sat-gaps-below');
     if (!rowEl) return;
 
     document.getElementById('pct-value').textContent = metrics.pct + '%';
@@ -107,29 +121,19 @@
     document.getElementById('days-rem-sub').textContent = metrics.remDays + ' يوم متبقٍ';
     document.getElementById('days-total-sub').textContent = metrics.totalDays + ' يوماً × ' + metrics.hoursPerDay + ' ساعات';
 
-    let html = '';
-    metrics.stageMetrics.forEach(function (st, idx) {
-      html +=
+    const stagesHtml = metrics.stageMetrics.map(function (st) {
+      return (
         '<div class="h-stage is-cycle">' +
           '<div class="h-stage-circle">' + st.code + '</div>' +
           '<div class="h-stage-label">' + st.label + '</div>' +
           '<div class="h-stage-dates">' + st.dates + '</div>' +
           '<span class="h-stage-hours">' + st.daysCount + ' يوماً • ' + st.hoursCount + ' سا</span>' +
-        '</div>';
-
-      // إشارة خفيفة لعدد أيام السبت بين الدورتين (بدون دائرة س)
-      const satGap = metrics.satMetrics[idx];
-      if (satGap) {
-        html +=
-          '<div class="h-sat-gap-pill">' +
-            '<span class="gap-count">' + satGap.count + ' أيام سبت</span>' +
-            '<span class="gap-hours">' + satGap.hoursCount + ' سا</span>' +
-          '</div>';
-      }
-    });
+        '</div>'
+      );
+    }).join('');
 
     const exam = metrics.exam || { title: 'الامتحانات', dates: '17 – 19 جويلية 2027', subtitle: 'الختام والمناقشة' };
-    html +=
+    rowEl.innerHTML = stagesHtml +
       '<div class="h-stage is-exam">' +
         '<div class="h-stage-circle">★</div>' +
         '<div class="h-stage-label">' + exam.title + '</div>' +
@@ -137,7 +141,16 @@
         '<span class="h-stage-hours">' + exam.subtitle + '</span>' +
       '</div>';
 
-    rowEl.innerHTML = html;
+    if (gapsEl) {
+      const positions = ['37.5%', '62.5%'];
+      gapsEl.innerHTML = (metrics.satMetrics || []).slice(0, 2).map(function (blk, idx) {
+        return (
+          '<div class="h-sat-gap-pill" style="right:' + positions[idx] + ';">' +
+            'بين الدورتين: ' + blk.count + ' أيام سبت (' + blk.hoursCount + ' سا)' +
+          '</div>'
+        );
+      }).join('');
+    }
 
     setTimeout(function () {
       const bar = document.getElementById('master-progress-fill');

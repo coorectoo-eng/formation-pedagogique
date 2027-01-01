@@ -116,7 +116,7 @@
       border: 1.5px solid var(--cal-border);
       border-top: 4px solid var(--cal-gold);
       border-radius: 18px;
-      padding: 24px 22px 26px;
+      padding: 24px 22px 32px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
@@ -130,14 +130,14 @@
 
     .h-rail-wrap {
       position: relative;
-      padding: 18px 8px 8px;
+      padding: 18px 8px 34px;
     }
 
     .h-rail-line {
       position: absolute;
       top: 42px;
-      right: 6%;
-      left: 6%;
+      right: 12.5%;
+      left: 12.5%;
       height: 6px;
       background: #e2e8f0;
       border-radius: 999px;
@@ -160,42 +160,39 @@
       top: 50%;
       right: 0%;
       transform: translate(50%, -50%);
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #f3d36b;
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 0 5px rgba(201, 162, 39, 0.35), 0 0 16px rgba(243, 211, 107, 0.95);
-      z-index: 4;
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.38), 0 0 18px rgba(243, 211, 107, 0.98);
+      z-index: 5;
       transition: right 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .today-glow-dot::after {
       content: "";
       position: absolute;
-      inset: -9px;
+      inset: -10px;
       border-radius: 50%;
       border: 2.5px solid #c9a227;
-      animation: pulseGlow 1.7s infinite;
+      animation: pulseGlow 1.6s infinite;
     }
 
     @keyframes pulseGlow {
       0% { transform: scale(0.75); opacity: 1; }
-      100% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
     }
 
     .h-stages-row {
       position: relative;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
       z-index: 2;
     }
 
     .h-stage {
-      flex: 1;
-      min-width: 110px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -247,34 +244,46 @@
       color: var(--cal-forest);
     }
 
+    /* شارات أيام السبت أسفل الخط الزمني */
+    .h-sat-gaps-below {
+      position: relative;
+      height: 44px;
+      margin-top: 6px;
+    }
+
     .h-sat-gap-pill {
-      margin-top: 14px;
-      padding: 5px 10px;
+      position: absolute;
+      top: 0;
+      transform: translateX(50%);
+      padding: 5px 12px;
       border-radius: 999px;
       background: var(--cal-gold-soft);
       border: 1.5px dashed var(--cal-gold);
       color: #7c5f0c;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      text-align: center;
       white-space: nowrap;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-
-    .h-sat-gap-pill .gap-hours {
-      font-size: 0.68rem;
-      color: var(--cal-forest);
+      box-shadow: 0 4px 12px rgba(201, 162, 39, 0.12);
     }
 
     @media (max-width: 820px) {
       .kpi-top-row { grid-template-columns: 1fr; }
       .hours-strip { grid-template-columns: 1fr; }
-      .h-stages-row { flex-direction: column; align-items: center; gap: 14px; }
-      .h-sat-gap-pill { margin-top: 0; }
+      .h-stages-row { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
       .h-rail-line { display: none; }
+      .h-sat-gaps-below {
+        position: static;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .h-sat-gap-pill {
+        position: static;
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -354,6 +363,7 @@
             <div id="today-glow-dot" class="today-glow-dot" title="موقع اليوم الحالي"></div>
           </div>
           <div id="h-stages-row" class="h-stages-row"></div>
+          <div id="h-sat-gaps-below" class="h-sat-gaps-below"></div>
         </div>
       </div>
     </div>
